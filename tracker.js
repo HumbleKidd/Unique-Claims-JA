@@ -72,24 +72,72 @@
 `;
 
   const style = document.createElement("style");
-  style.textContent = `@media (max-width: 639px) { body { padding-bottom: 56px; } } #trackSheet.translate-y-0 { transform: translateY(0) !important; opacity: 1 !important; }`;
+  style.textContent = `
+    @media (max-width: 639px) { body { padding-bottom: 56px; } }
+    #trackSheet.translate-y-0 { transform: translateY(0) !important; opacity: 1 !important; }
+    .uc-track-desktop {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      box-shadow: 0 4px 14px rgba(79,70,229,0.35);
+      transition: all 0.15s;
+    }
+    .uc-track-desktop:hover { transform: scale(1.03); box-shadow: 0 6px 20px rgba(79,70,229,0.45); }
+    .uc-track-float {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 18px;
+      border-radius: 9999px;
+      box-shadow: 0 8px 24px rgba(79,70,229,0.4);
+      transition: transform 0.15s;
+    }
+    .uc-track-float:hover { transform: scale(1.05); }
+    @media (max-width: 639px) { .uc-track-float { display: none !important; } }
+  `;
   document.head.appendChild(style);
   document.body.insertAdjacentHTML("beforeend", modalHTML);
 
+  // Mobile bottom bar
   const mobileBar = document.createElement("div");
   mobileBar.className = "sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-lg border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]";
   mobileBar.innerHTML = `<button onclick="window.openTrackModal()" class="w-full flex items-center justify-center gap-2 py-3.5 text-indigo-600 font-bold text-sm active:bg-slate-50"><i class="fa-solid fa-truck-fast text-lg"></i> Track Package</button>`;
   document.body.appendChild(mobileBar);
 
-  const headerActions = document.querySelector("header .flex.items-center.gap-3");
-  if (headerActions && !document.querySelector("[onclick*='openTrackModal']")) {
+  // Desktop floating button (bottom-left, easy to find)
+  const floatBtn = document.createElement("button");
+  floatBtn.className = "uc-track-float";
+  floatBtn.innerHTML = `<i class="fa-solid fa-truck-fast text-lg"></i> Track Package`;
+  floatBtn.onclick = () => window.openTrackModal();
+  document.body.appendChild(floatBtn);
+
+  // Header button - more prominent
+  const headerActions = document.querySelector("header .flex.items-center.gap-3") || document.querySelector("header .flex.items-center");
+  if (headerActions && !document.querySelector(".uc-track-header")) {
     const btn = document.createElement("button");
+    btn.className = "uc-track-desktop uc-track-header";
+    btn.innerHTML = `<i class="fa-solid fa-truck-fast"></i> Track Package`;
     btn.onclick = () => window.openTrackModal();
-    btn.className = "relative bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2.5 rounded-full font-semibold text-xs md:text-sm flex items-center gap-1.5 transition-all active:scale-95 shadow-md";
-    btn.innerHTML = `<i class="fa-solid fa-truck-fast"></i><span class="hidden sm:inline">Track</span>`;
-    headerActions.insertBefore(btn, headerActions.querySelector("[onclick*='toggleCartDrawer']") || null);
+    const cartBtn = headerActions.querySelector("[onclick*='toggleCartDrawer']") || headerActions.querySelector("#cartButton");
+    if (cartBtn) headerActions.insertBefore(btn, cartBtn);
+    else headerActions.appendChild(btn);
   }
 
+  // Footer link
   const quickNav = document.querySelector("footer ul");
   if (quickNav && !quickNav.innerHTML.includes("Track Package")) {
     const li = document.createElement("li");
