@@ -59,7 +59,8 @@
       }
       .uc-track-top-banner:hover { filter: brightness(1.08); }
       @media (max-width: 639px) { .uc-track-top-banner { display: none; } }
-      #trackSheet.translate-y-0 { transform: translateY(0) !important; opacity: 1 !important; }
+      #trackSheet.open { opacity: 1 !important; }
+      #trackSheet { left: 50% !important; top: 50% !important; bottom: auto !important; right: auto !important; width: min(520px, calc(100vw - 32px)) !important; max-height: 90vh !important; overflow: hidden !important; transform: translate(-50%, -50%) !important; }
     `;
     document.head.appendChild(style);
 
@@ -69,7 +70,7 @@
     modal.className = "fixed inset-0 z-[100] hidden";
     modal.innerHTML = `
       <div onclick="window.closeTrackModal()" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
-      <div id="trackSheet" class="absolute bottom-0 left-0 right-0 md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:bottom-auto md:w-full md:max-w-lg bg-white rounded-t-3xl md:rounded-3xl shadow-2xl max-h-[92vh] overflow-hidden flex flex-col transition-all duration-300 ease-out translate-y-full md:translate-y-8 md:opacity-0">
+      <div id="trackSheet" class="fixed bg-white rounded-3xl shadow-2xl flex flex-col transition-all duration-300 ease-out" style="left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100vw - 32px));max-height:90vh;opacity:0;">
         <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-slate-100">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-sm">
@@ -84,7 +85,7 @@
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
-        <div class="px-5 py-4 overflow-y-auto flex-1">
+        <div class="px-5 py-4 overflow-y-auto flex-1" style="max-height:calc(90vh - 80px);">
           <div class="flex gap-2 mb-4">
             <input id="trackCodeInput" type="text" placeholder="Package code (e.g. X4T6Q6HG)" class="flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all uppercase tracking-wide" autocomplete="off">
             <button onclick="window.doTrack()" id="trackSubmitBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 rounded-xl text-sm shadow-md active:scale-95 transition-all">Track</button>
@@ -192,15 +193,14 @@
       const s = document.getElementById("trackSheet");
       if (!m || !s) return;
       m.classList.remove("hidden");
-      requestAnimationFrame(() => { s.classList.remove("translate-y-full","md:translate-y-8","md:opacity-0"); s.classList.add("translate-y-0"); });
+      requestAnimationFrame(() => { s.classList.add("open"); s.style.opacity = "1"; });
       window.renderSavedCodes();
       setTimeout(() => document.getElementById("trackCodeInput")?.focus(), 250);
     };
     window.closeTrackModal = function() {
       const s = document.getElementById("trackSheet");
       if (!s) return;
-      s.classList.add("translate-y-full","md:translate-y-8","md:opacity-0");
-      s.classList.remove("translate-y-0");
+      s.classList.remove("open"); s.style.opacity = "0";
       setTimeout(() => document.getElementById("trackModal")?.classList.add("hidden"), 250);
     };
 
