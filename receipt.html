@@ -10,24 +10,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <!-- Firebase (Auth + Realtime Database) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <style>
-        :root {
-            --primary: #FF3385;
-            --primary-gradient: linear-gradient(135deg, #FF3385 0%, #7000FF 100%);
-            --bg-page: #F4F6FB;
-            --surface-white: #FFFFFF;
-            --text-dark: #0F172A;
-            --text-muted: #64748B;
-            --border-color: #E2E8F0;
-            --radius-xl: 24px;
-            --radius-md: 12px;
-            --shadow-soft: 0 10px 30px rgba(0,0,0,0.06);
-            --shadow-vibrant: 0 12px 35px rgba(255, 51, 133, 0.25);
-        }
+        :root { --primary: #FF3385; --primary-gradient: linear-gradient(135deg, #FF3385 0%, #7000FF 100%); --bg-page: #F4F6FB; --surface-white: #FFFFFF; --text-dark: #0F172A; --text-muted: #64748B; --border-color: #E2E8F0; --radius-xl: 24px; --radius-md: 12px; --shadow-soft: 0 10px 30px rgba(0,0,0,0.06); --shadow-vibrant: 0 12px 35px rgba(255, 51, 133, 0.25); }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background-color: var(--bg-page); color: var(--text-dark); min-height: 100vh; padding: 16px; display: flex; flex-direction: column; gap: 20px; }
         .app-header { background: var(--surface-white); border-radius: var(--radius-xl); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-soft); border: 1px solid rgba(255,255,255,0.8); }
@@ -80,10 +66,7 @@
         .item-entry-card { background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 14px; padding: 14px; margin-bottom: 12px; position: relative; }
         .item-entry-grid { display: flex; flex-direction: column; gap: 10px; }
         .item-entry-controls { display: grid; grid-template-columns: 80px 1fr 44px; gap: 8px; align-items: center; }
-        @media (min-width: 600px) {
-            .item-entry-grid { display: grid; grid-template-columns: 1fr 80px 120px 44px; gap: 8px; align-items: center; }
-            .item-entry-controls { display: contents; }
-        }
+        @media (min-width: 600px) { .item-entry-grid { display: grid; grid-template-columns: 1fr 80px 120px 44px; gap: 8px; align-items: center; } .item-entry-controls { display: contents; } }
         .btn-icon-danger { background: #FFE4E6; color: #E11D48; border: none; width: 44px; height: 44px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; }
         .btn-add-item, .btn-clear-all { width: 100%; background: #F1F5F9; color: #0F172A; border: 2px dashed #CBD5E1; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; }
         .btn-clear-all { background: #FFF1F2; color: #E11D48; border-color: #FECDD3; margin-top: 8px; }
@@ -91,41 +74,33 @@
         .preset-chip { background: #EFF6FF; color: #2563EB; border: 1px solid #BFDBFE; padding: 8px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
         .toast { position: fixed; bottom: 20px; right: 20px; background: #0F172A; color: white; padding: 12px 20px; border-radius: 12px; font-size: 0.88rem; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px; transform: translateY(100px); opacity: 0; transition: all 0.3s cubic-bezier(0.175,0.885,0.32,1.275); z-index: 1000; }
         .toast.show { transform: translateY(0); opacity: 1; }
-        /* Auth Overlay - Google Login style */
         #auth-overlay { position: fixed; inset: 0; background: linear-gradient(135deg, #0F172A 0%, #1e293b 100%); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; }
-        .auth-box { background: white; border-radius: 24px; padding: 40px 32px; max-width: 420px; width: 100%; box-shadow: 0 25px 60px rgba(0,0,0,0.4); text-align: center; }
-        .auth-logo { width: 72px; height: 72px; background: var(--primary-gradient); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: white; font-weight: 800; font-size: 1.8rem; box-shadow: var(--shadow-vibrant); }
-        .auth-box h2 { margin-bottom: 8px; font-size: 1.6rem; font-weight: 800; }
-        .auth-box p { color: #64748B; margin-bottom: 28px; font-size: 0.95rem; line-height: 1.5; }
-        .google-btn { width: 100%; background: white; color: #0F172A; border: 1.5px solid #E2E8F0; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; transition: all 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-        .google-btn:hover { background: #F8FAFC; border-color: #CBD5E1; transform: translateY(-1px); }
-        .google-btn img { width: 20px; height: 20px; }
-        /* Product Picker Modal */
+        .auth-box { background: white; border-radius: 24px; padding: 40px 32px; max-width: 400px; width: 100%; box-shadow: 0 25px 60px rgba(0,0,0,0.4); text-align: center; }
+        .auth-logo { width: 64px; height: 64px; background: var(--primary-gradient); border-radius: 18px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: white; font-weight: 800; font-size: 1.6rem; box-shadow: var(--shadow-vibrant); }
+        .auth-box h2 { margin-bottom: 6px; font-size: 1.5rem; font-weight: 800; }
+        .auth-box p { color: #64748B; margin-bottom: 28px; font-size: 0.92rem; }
+        .auth-box input { margin-bottom: 16px; font-size: 1.05rem; padding: 14px 16px; }
+        .auth-box button { width: 100%; }
         #product-picker { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1500; display: none; align-items: center; justify-content: center; padding: 20px; }
         .picker-box { background: white; border-radius: 20px; padding: 24px; max-width: 500px; width: 100%; max-height: 80vh; overflow-y: auto; }
         .product-list-item { padding: 12px; border-bottom: 1px solid #E2E8F0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
         .product-list-item:hover { background: #F8FAFC; }
         .category-badge { background: #F1F5F9; color: #475569; padding: 2px 8px; border-radius: 12px; font-size: 0.7rem; font-weight: 700; }
-        /* Settings Modal */
         #settings-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1600; display: none; align-items: center; justify-content: center; padding: 20px; }
         .settings-box { background: white; border-radius: 20px; padding: 24px; max-width: 480px; width: 100%; max-height: 85vh; overflow-y: auto; }
     </style>
 </head>
 <body>
-    <!-- Auth Overlay -->
     <div id="auth-overlay">
         <div class="auth-box">
             <div class="auth-logo">UC</div>
             <h2>Receipt Studio</h2>
-            <p>Sign in with your Google account to access Unique Claims JA receipts.<br><small style="color:#94A3B8;">Only authorized emails are allowed.</small></p>
-            <button class="google-btn" onclick="signInWithGoogle()">
-                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
-                Continue with Google
-            </button>
+            <p>Enter your access code to continue.</p>
+            <input type="password" id="login-code" placeholder="Access Code" onkeydown="if(event.key==='Enter') checkLogin()">
+            <button class="btn-action-primary" onclick="checkLogin()">Unlock</button>
         </div>
     </div>
 
-    <!-- Header -->
     <header class="app-header">
         <div class="brand-zone">
             <div class="brand-badge">UC</div>
@@ -142,9 +117,7 @@
         </div>
     </header>
 
-    <!-- Main Workspace -->
     <main class="workspace" id="main-app" style="display:none;">
-        <!-- Receipt Preview -->
         <section class="receipt-preview-wrapper">
             <div class="receipt-paper" id="receipt-capture-zone">
                 <div class="receipt-watermark">uniquely you, every time.</div>
@@ -183,7 +156,6 @@
             </div>
         </section>
 
-        <!-- Editor -->
         <section class="section-card">
             <div class="section-title">
                 <span><i class="fa-solid fa-sliders"></i> Receipt Details Editor</span>
@@ -244,7 +216,6 @@
         </section>
     </main>
 
-    <!-- Product Picker Modal -->
     <div id="product-picker">
         <div class="picker-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
@@ -260,22 +231,20 @@
         </div>
     </div>
 
-    <!-- Settings Modal -->
     <div id="settings-modal">
         <div class="settings-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
                 <h3 style="font-size:1.2rem;">Settings</h3>
                 <button onclick="closeSettings()" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
             </div>
-            <p style="font-size:0.85rem; color:#64748B; margin-bottom:20px;">You are signed in with Google. Session is remembered on this device until you sign out.</p>
-            <button class="btn-action-secondary" onclick="signOut()" style="width:100%; background:#FEF2F2; color:#DC2626; border-color:#FECACA;"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+            <p style="font-size:0.85rem; color:#64748B; margin-bottom:20px;">You are unlocked on this device. Sign out to require the code again.</p>
+            <button class="btn-action-secondary" onclick="logout()" style="width:100%; background:#FEF2F2; color:#DC2626; border-color:#FECACA;"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
         </div>
     </div>
 
     <div id="toast" class="toast"><i class="fa-solid fa-circle-check"></i><span id="toast-message">Done</span></div>
 
     <script>
-        // Your existing store Firebase config
         const firebaseConfig = {
             apiKey: "AIzaSyDSyjYqOBbX1R5W937C2YdKSBhUDlHaTLE",
             authDomain: "unique-claims-store.firebaseapp.com",
@@ -287,11 +256,7 @@
             measurementId: "G-QYRW22797Q"
         };
 
-        const ALLOWED_EMAILS = [
-            "mrhumblekyle@gmail.com",
-            "richardsecommerce27@gmail.com"
-        ];
-
+        const ACCESS_CODE = "HumbleSets32";
         const TIKTOK_URL = "https://www.tiktok.com/@uniqueclaimsjam";
         const THANK_YOU_NOTES = [
             "Thank you for shopping with Unique Claims JA! Uniquely you, every time. ✨",
@@ -308,67 +273,39 @@
         let db = null;
         let currentState = {};
 
-        // Initialize Firebase
-        if (!firebase.apps.length) {
-            firebase.initializeApp(firebaseConfig);
-        }
-        const auth = firebase.auth();
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         db = firebase.database();
 
-        // Set persistence so login is remembered
-        auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-
-        // ===== AUTH =====
-        function signInWithGoogle() {
-            const provider = new firebase.auth.GoogleAuthProvider();
-            auth.signInWithPopup(provider)
-                .then((result) => {
-                    const email = result.user.email?.toLowerCase();
-                    if (!ALLOWED_EMAILS.includes(email)) {
-                        auth.signOut();
-                        showToast("Access denied. This account is not authorized.");
-                        return;
-                    }
-                    // Success - onAuthStateChanged will handle the rest
-                })
-                .catch((error) => {
-                    console.error(error);
-                    showToast("Sign-in failed. Try again.");
-                });
+        function isUnlocked() {
+            return localStorage.getItem('uc_unlocked') === 'true';
         }
 
-        function signOut() {
-            auth.signOut().then(() => {
-                document.getElementById('main-app').style.display = 'none';
-                document.getElementById('auth-overlay').style.display = 'flex';
-                closeSettings();
-                showToast("Signed out.");
-            });
-        }
-
-        auth.onAuthStateChanged((user) => {
-            if (user) {
-                const email = user.email?.toLowerCase();
-                if (ALLOWED_EMAILS.includes(email)) {
-                    document.getElementById('auth-overlay').style.display = 'none';
-                    showApp();
-                } else {
-                    auth.signOut();
-                    document.getElementById('auth-overlay').style.display = 'flex';
-                    showToast("Access denied.");
-                }
+        function checkLogin() {
+            const code = document.getElementById('login-code').value;
+            if (code === ACCESS_CODE) {
+                localStorage.setItem('uc_unlocked', 'true');
+                document.getElementById('auth-overlay').style.display = 'none';
+                showApp();
+                showToast('Unlocked!');
             } else {
-                document.getElementById('auth-overlay').style.display = 'flex';
-                document.getElementById('main-app').style.display = 'none';
+                showToast('Wrong code');
+                document.getElementById('login-code').value = '';
             }
-        });
+        }
+
+        function logout() {
+            localStorage.removeItem('uc_unlocked');
+            document.getElementById('main-app').style.display = 'none';
+            document.getElementById('auth-overlay').style.display = 'flex';
+            closeSettings();
+            showToast('Signed out.');
+        }
 
         function showApp() {
             document.getElementById('main-app').style.display = 'grid';
             initApp();
         }
 
-        // ===== APP INIT =====
         function generateRandomReceiptNo() { return `#UC-${Math.floor(1000 + Math.random() * 9000)}`; }
         function getFormattedNow() {
             const now = new Date();
@@ -409,7 +346,6 @@
             };
         }
 
-        // ===== PRODUCT CATALOG + FIREBASE =====
         function loadProductCatalog() {
             const saved = localStorage.getItem('UCJA_PRODUCTS');
             if (saved) {
@@ -516,7 +452,6 @@
             showToast('Items saved to catalog & cloud!');
         }
 
-        // ===== REST OF LOGIC (unchanged from previous) =====
         function loadPresets() {
             const saved = localStorage.getItem('UCJA_PRESETS');
             presetsList = saved ? JSON.parse(saved) : [];
@@ -766,6 +701,16 @@
 
         function openSettings() { document.getElementById('settings-modal').style.display = 'flex'; }
         function closeSettings() { document.getElementById('settings-modal').style.display = 'none'; }
+
+        // Boot
+        document.addEventListener('DOMContentLoaded', () => {
+            if (isUnlocked()) {
+                document.getElementById('auth-overlay').style.display = 'none';
+                showApp();
+            } else {
+                document.getElementById('auth-overlay').style.display = 'flex';
+            }
+        });
     </script>
 </body>
 </html>
