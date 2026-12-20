@@ -1071,13 +1071,17 @@
         const canvasRatio = w / h;
         const videoRatio = vw / vh;
 
-        // Cover calculation (zero dark bars ever!)
+        // Cover + aspect ratio crop
+        const mode = state.mode === 'square' ? '1:1' : state.aspectMode;
+        const ratios = { full: canvasRatio, '9:16': 9/16, '4:3': 4/3, '1:1': 1 };
+        const targetR = ratios[mode] || canvasRatio;
         let sx = 0, sy = 0, sw = vw, sh = vh;
-        if (videoRatio > canvasRatio) {
-          sw = vh * canvasRatio;
+        const videoR = vw / vh;
+        if (videoR > targetR) {
+          sw = vh * targetR;
           sx = (vw - sw) / 2;
         } else {
-          sh = vw / canvasRatio;
+          sh = vw / targetR;
           sy = (vh - sh) / 2;
         }
 
@@ -1535,7 +1539,7 @@
             selectLayer(layer.id);
             if (layer.locked) return;
             dragging = true;
-            const pt = e.touches ? e.touches[0] : e;
+            const pt = e;
             startX = pt.clientX;
             startY = pt.clientY;
             origX = layer.x;
@@ -1545,7 +1549,7 @@
           const onMove = (e) => {
             if (!dragging) return;
             if (e.cancelable) e.preventDefault();
-            const pt = e.touches ? e.touches[0] : e;
+            const pt = e;
             const dx = (pt.clientX - startX) / window.innerWidth;
             const dy = (pt.clientY - startY) / window.innerHeight;
             layer.x = Math.max(0.05, Math.min(0.95, origX + dx));
@@ -1558,12 +1562,10 @@
             dragging = false;
           };
 
-          box.addEventListener('mousedown', onDown);
-          box.addEventListener('touchstart', onDown, { passive: false });
-          window.addEventListener('mousemove', onMove);
-          window.addEventListener('touchmove', onMove, { passive: false });
-          window.addEventListener('mouseup', onUp);
-          window.addEventListener('touchend', onUp);
+          box.addEventListener('pointerdown', onDown);
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+          window.addEventListener('pointercancel', onUp);
 
           wmOverlayLayer.appendChild(box);
         });
@@ -2121,6 +2123,35 @@
       };
 
       // Initialize app on load
+      
+      const APP_VERSION = '1.3';
+      const CHANGELOG = [
+        { ver: '1.3', items: ['Tap-to-focus on preview', 'Real aspect-ratio crop on capture', 'Stronger torch attempt', 'Single-finger watermark drag rewrite', '0.5x ultra-wide support when available', 'Update changelog modal (shows once)'] },
+        { ver: '1.2', items: ['ImageCapture full-res photos', '0.5x zoom button', 'Video duration in gallery', 'Back button closes drawers'] },
+        { ver: '1.1', items: ['Mobile camera start fixes', 'Service worker offline', 'Higher JPEG quality'] }
+      ];
+
+      function checkAndShowUpdate() {
+        const seen = localStorage.getItem('icpc_seen_version');
+        if (seen === APP_VERSION) return;
+        const latest = CHANGELOG[0];
+        const list = document.getElementById('update-list');
+        list.innerHTML = latest.items.map(i => `<li>• ${i}</li>`).join('');
+        const modal = document.getElementById('update-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        localStorage.setItem('icpc_seen_version', APP_VERSION);
+      }
+
+      document.getElementById('update-accept').onclick = () => {
+        document.getElementById('update-modal').classList.add('hidden');
+        document.getElementById('update-modal').classList.remove('flex');
+      };
+      document.getElementById('update-close').onclick = () => {
+        document.getElementById('update-modal').classList.add('hidden');
+        document.getElementById('update-modal').classList.remove('flex');
+      };
+
       window.addEventListener('load', () => {
         loadPresets();
         updateGalleryUI();
@@ -2129,6 +2160,7 @@
         selectLayer(null);
         renderFrame();
         startCamera('environment');
+        checkAndShowUpdate();
 
         // Offline-friendly: register simple service worker if available
         if ('serviceWorker' in navigator) {
@@ -2164,5 +2196,24 @@
       };
     })();
   </script>
+
+  <!-- Update Changelog Modal -->
+  <div id="update-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-slate-900/50 backdrop-blur-md p-4">
+    <div class="glass-panel rounded-3xl p-5 w-full max-w-sm space-y-3 relative">
+      <button id="update-close" class="absolute top-3 right-3 w-8 h-8 rounded-full glass-btn flex items-center justify-center text-slate-600">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl accent-grad flex items-center justify-center text-white"><i class="fa-solid fa-sparkles"></i></div>
+        <div>
+          <h4 class="font-display font-bold text-slate-900">IC Product Cam Updated</h4>
+          <p class="text-[11px] text-slate-500">Version 1.3 • What’s new</p>
+        </div>
+      </div>
+      <ul id="update-list" class="text-xs text-slate-700 space-y-1.5 pl-1"></ul>
+      <button id="update-accept" class="w-full py-2.5 rounded-xl accent-grad text-white text-xs font-bold">Got it</button>
+    </div>
+  </div>
+
 </body>
 </html>
