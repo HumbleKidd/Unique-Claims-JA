@@ -172,6 +172,8 @@
     }
 
     .wm-handle-box {
+      will-change: transform, left, top;
+      touch-action: none;
       position: absolute;
       transform-origin: center center;
       pointer-events: auto;
@@ -933,11 +935,17 @@
         state.flashOn = enable;
         const btn = document.getElementById('btn-flash');
         btn.classList.toggle('active', enable);
-        if (state.videoTrack && state.torchSupported && state.facingMode === 'environment') {
+        if (!state.videoTrack || state.facingMode !== 'environment') {
+          if (enable) showToast('Torch only works on rear camera', 'error');
+          return;
+        }
+        try {
+          await state.videoTrack.applyConstraints({ advanced: [{ torch: enable }] });
+        } catch (e) {
           try {
-            await state.videoTrack.applyConstraints({ advanced: [{ torch: enable }] });
-          } catch (e) {
-            // Device refused torch
+            await state.videoTrack.applyConstraints({ torch: enable });
+          } catch (e2) {
+            showToast('Torch not available on this device', 'error');
           }
         }
       }
@@ -1123,7 +1131,7 @@
         }
         triggerScreenFlash(state.facingMode === 'user' && state.flashOn ? 240 : 120);
 
-        const dataUrl = liveCanvas.toDataURL('image/jpeg', 0.94);
+        const dataUrl = liveCanvas.toDataURL('image/jpeg', 0.97);
         const item = {
           id: uid('photo'),
           type: 'photo',
@@ -1484,8 +1492,8 @@
           if (layer.id === state.selectedLayerId) box.classList.add('selected');
           if (layer.locked) box.classList.add('locked');
 
-          const boxW = Math.max(76, (layer.type === 'image' ? 96 : 140) * layer.scale);
-          const boxH = Math.max(38, (layer.type === 'image' ? 68 : 34) * layer.scale);
+          const boxW = Math.max(100, (layer.type === 'image' ? 120 : 180) * layer.scale);
+          const boxH = Math.max(56, (layer.type === 'image' ? 90 : 48) * layer.scale);
           box.style.width = `${boxW}px`;
           box.style.height = `${boxH}px`;
           box.style.left = `${layer.x * vw - boxW / 2}px`;
@@ -2088,13 +2096,44 @@
       window.addEventListener('load', () => {
         loadPresets();
         updateGalleryUI();
-        // Start with an empty watermark layer array so the viewfinder is 100% clean
         state.layers = [];
         updateWatermarkCount();
         selectLayer(null);
         renderFrame();
         startCamera('environment');
+
+        // Offline-friendly: register simple service worker if available
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        }
       });
+
+      // Back button / history handling so gallery & studio close instead of exiting app
+      window.addEventListener('popstate', () => {
+        const gallery = document.getElementById('gallery-drawer');
+        const studio = document.getElementById('studio-drawer');
+        if (!gallery.classList.contains('closed')) {
+          gallery.classList.add('closed');
+          history.pushState(null, '', location.href);
+          return;
+        }
+        if (!studio.classList.contains('closed')) {
+          studio.classList.add('closed');
+          history.pushState(null, '', location.href);
+          return;
+        }
+      });
+
+      // Push state when opening drawers so back closes them
+      const origOpenGallery = document.getElementById('btn-open-gallery').onclick;
+      document.getElementById('btn-open-gallery').onclick = () => {
+        document.getElementById('gallery-drawer').classList.remove('closed');
+        history.pushState({ drawer: 'gallery' }, '', location.href);
+      };
+      document.getElementById('btn-open-studio').onclick = () => {
+        document.getElementById('studio-drawer').classList.remove('closed');
+        history.pushState({ drawer: 'studio' }, '', location.href);
+      };
     })();
   </script>
 </body>
