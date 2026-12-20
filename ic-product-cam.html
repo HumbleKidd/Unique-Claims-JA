@@ -1098,10 +1098,7 @@
 
         ctx.save();
         ctx.filter = getFilterString();
-        if (state.facingMode === 'user') {
-          ctx.translate(w, 0);
-          ctx.scale(-1, 1);
-        }
+        // Selfie no longer mirrored — stays exactly as camera preview
         ctx.drawImage(rawVideo, sx, sy, sw, sh, 0, 0, w, h);
         ctx.restore();
 
@@ -1132,8 +1129,8 @@
 
       // Capture single stamped photo
       async function capturePhoto() {
-        if (!state.cameraReady) {
-          showToast('Camera is not ready yet', 'error');
+        if (!state.cameraReady || rawVideo.readyState < 2) {
+          showToast('Camera starting… try again in a second', 'error');
           return;
         }
         triggerScreenFlash(state.facingMode === 'user' && state.flashOn ? 240 : 120);
@@ -1179,8 +1176,8 @@
       // Video Recording using liveCanvas.captureStream(30) + MediaRecorder
       // Supports seamless rear/front camera flipping WHILE recording!
       function startRecording() {
-        if (!state.cameraReady) {
-          showToast('Camera is not ready yet', 'error');
+        if (!state.cameraReady || rawVideo.readyState < 2) {
+          showToast('Camera starting… try again in a second', 'error');
           return;
         }
         const canvasStream = liveCanvas.captureStream(30);
