@@ -2,11 +2,6 @@ name: Build IC Product Cam APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
-    paths:
-      - 'ic-product-cam.html'
-      - '.github/workflows/build-apk.yml'
 
 jobs:
   build:
@@ -19,74 +14,93 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
       - name: Install Bubblewrap
         run: npm install -g @bubblewrap/cli
 
-      - name: Init and build TWA
+      - name: Generate keystore and manifest
         run: |
-          # Create a minimal twa-manifest if not present
-          if [ ! -f twa-manifest.json ]; then
-            echo '{
-              "packageId": "com.uniqueclaims.icproductcam",
-              "host": "uniqueclaimsja.store",
-              "name": "IC Product Cam",
-              "launcherName": "IC Product Cam",
-              "display": "standalone",
-              "themeColor": "#2563eb",
-              "navigationColor": "#0f172a",
-              "backgroundColor": "#e2e8f0",
-              "enableNotifications": false,
-              "startUrl": "/ic-product-cam.html",
-              "iconUrl": "https://uniqueclaimsja.store/ic-product-cam-icon.jpg",
-              "maskableIconUrl": "https://uniqueclaimsja.store/ic-product-cam-icon.jpg",
-              "monochromeIconUrl": "https://uniqueclaimsja.store/ic-product-cam-icon.jpg",
-              "splashScreenFadeOutDuration": 300,
-              "signingKey": {
-                "path": "./android.keystore",
-                "alias": "android"
-              },
-              "appVersionName": "1.4",
-              "appVersionCode": 14,
-              "shortcuts": [],
-              "generatorApp": "bubblewrap-cli"
-            }' > twa-manifest.json
-          fi
-          # Generate keystore if missing
           if [ ! -f android.keystore ]; then
-            keytool -genkeypair -v -keystore android.keystore -alias android -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=IC Product Cam, OU=Unique Claims JA, O=HumbleKidd, L=Mandeville, ST=Manchester, C=JM"
+            keytool -genkeypair -v -keystore android.keystore -alias android -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass android -keypass android \
+              -dname "CN=IC Product Cam, OU=Unique Claims JA, O=HumbleKidd, L=Mandeville, ST=Manchester, C=JM"
           fi
-          bubblewrap build --skipPwaValidation || true
-          # Fallback: try update + build
-          bubblewrap update || true
-          bubblewrap build || true
+          cat > twa-manifest.json << 'MANIFEST'
+          {
+            "packageId": "com.uniqueclaims.icproductcam",
+            "host": "uniqueclaimsja.store",
+            "name": "IC Product Cam",
+            "launcherName": "IC Product Cam",
+            "display": "standalone",
+            "themeColor": "#2563eb",
+            "navigationColor": "#0f172a",
+            "backgroundColor": "#e2e8f0",
+            "enableNotifications": false,
+            "startUrl": "/ic-product-cam.html",
+            "iconUrl": "https://uniqueclaimsja.store/ic-product-cam-icon.jpg",
+            "maskableIconUrl": "https://uniqueclaimsja.store/ic-product-cam-icon.jpg",
+            "splashScreenFadeOutDuration": 300,
+            "signingKey": {
+              "path": "./android.keystore",
+              "alias": "android"
+            },
+            "appVersionName": "1.4",
+            "appVersionCode": 14,
+            "shortcuts": [],
+            "generatorApp": "bubblewrap-cli"
+          }
+          MANIFEST
 
-      - name: Find APK
+      - name: Build TWA (non-interactive)
+        run: |
+          export BUBBLEWRAP_SKIP_JDK_INSTALL=true
+          yes | bubblewrap init --manifest twa-manifest.json --directory ./android-twa || true
+          cd android-twa || true
+          # If init created the project, build it
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleRelease || ./gradlew assembleDebug
+          else
+            # Fallback direct build attempt
+            bubblewrap build --skipPwaValidation --manifest ../twa-manifest.json || true
+          fi
+          find . -name "*.apk" -o -name "*.aab" | head -20
+
+      - name: Collect APK
         id: apk
         run: |
           APK=$(find . -name "*.apk" | head -1)
-          echo "apk_path=$APK" >> $GITHUB_OUTPUT
-          echo "Found: $APK"
-          ls -la "$APK" || echo "No APK found"
+          if [ -n "$APK" ]; then
+            echo "apk_path=$APK" >> $GITHUB_OUTPUT
+            echo "Found APK: $APK"
+            ls -lh "$APK"
+          else
+            echo "No APK produced"
+            exit 1
+          fi
 
-      - name: Upload APK artifact
-        if: steps.apk.outputs.apk_path != ''
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: IC-Product-Cam-APK
           path: ${{ steps.apk.outputs.apk_path }}
 
-      - name: Create Release
-        if: steps.apk.outputs.apk_path != ''
+      - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.4-apk
-          name: IC Product Cam v1.4 APK
+          name: IC Product Cam v1.4 (APK)
           body: |
             Installable APK for IC Product Cam.
             
-            Live web version: https://uniqueclaimsja.store/ic-product-cam.html
+            **Live web version:** https://uniqueclaimsja.store/ic-product-cam.html
             
-            Enable "Install unknown apps" if prompted.
+            On your phone: download the APK and allow install from unknown sources if asked.
           files: ${{ steps.apk.outputs.apk_path }}
           draft: false
           prerelease: false
