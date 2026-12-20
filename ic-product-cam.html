@@ -419,12 +419,13 @@
     <!-- Zoom Bar (works identically on rear & selfie cameras!) -->
     <div class="glass-pill rounded-full px-3 py-1.5 flex items-center gap-2 pointer-events-auto max-w-sm w-full">
       <div class="flex items-center gap-1 shrink-0">
+        <button data-zoom="0.5" class="zoom-preset-btn px-2 py-1 rounded-full text-[11px] font-bold font-display text-slate-700 hover:bg-white/60">0.5x</button>
         <button data-zoom="1" class="zoom-preset-btn px-2 py-1 rounded-full text-[11px] font-bold font-display bg-blue-600 text-white">1x</button>
         <button data-zoom="2" class="zoom-preset-btn px-2 py-1 rounded-full text-[11px] font-bold font-display text-slate-700 hover:bg-white/60">2x</button>
         <button data-zoom="3" class="zoom-preset-btn px-2 py-1 rounded-full text-[11px] font-bold font-display text-slate-700 hover:bg-white/60">3x</button>
         <button data-zoom="5" class="zoom-preset-btn px-2 py-1 rounded-full text-[11px] font-bold font-display text-slate-700 hover:bg-white/60">5x</button>
       </div>
-      <input id="zoom-slider" type="range" min="1" max="10" step="0.05" value="1" class="aurora-slider flex-1">
+      <input id="zoom-slider" type="range" min="0.5" max="10" step="0.05" value="1" class="aurora-slider flex-1">
       <span id="zoom-readout" class="font-display text-[11px] font-bold text-blue-700 w-9 text-right tabular-nums">1.0x</span>
     </div>
 
@@ -627,7 +628,8 @@
   <div id="lightbox-modal" class="fixed inset-0 z-[70] hidden bg-slate-900/75 backdrop-blur-xl flex-col items-center justify-center p-4">
     <div class="relative w-full max-w-lg max-h-[75dvh] flex items-center justify-center">
       <img id="lightbox-img" class="hidden max-w-full max-h-[72dvh] rounded-2xl shadow-2xl object-contain" alt="Captured preview">
-      <video id="lightbox-video" controls playsinline class="hidden max-w-full max-h-[72dvh] rounded-2xl shadow-2xl"></video>
+      <video id="lightbox-video" controls playsinline preload="metadata" class="hidden max-w-full max-h-[72dvh] rounded-2xl shadow-2xl"></video>
+      <div id="lightbox-duration" class="hidden absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full"></div>
     </div>
     <div class="flex items-center gap-2.5 mt-5">
       <button id="lb-download" class="glass-btn px-4 py-2.5 rounded-full text-xs font-bold flex items-center gap-2">
@@ -907,7 +909,7 @@
 
       // Unified Zoom: combines hardware zoom (when supported) + smooth digital canvas zoom fallback
       function applyZoom(targetZoom, silent) {
-        const z = Math.max(1, Math.min(10, parseFloat(targetZoom) || 1));
+        const z = Math.max(0.5, Math.min(10, parseFloat(targetZoom) || 1));
         state.zoom = z;
 
         document.getElementById('zoom-slider').value = z;
@@ -940,13 +942,14 @@
           return;
         }
         try {
-          await state.videoTrack.applyConstraints({ advanced: [{ torch: enable }] });
-        } catch (e) {
-          try {
+          const caps = state.videoTrack.getCapabilities ? state.videoTrack.getCapabilities() : {};
+          if (caps.torch) {
+            await state.videoTrack.applyConstraints({ advanced: [{ torch: enable }] });
+          } else {
             await state.videoTrack.applyConstraints({ torch: enable });
-          } catch (e2) {
-            showToast('Torch not available on this device', 'error');
           }
+        } catch (e) {
+          showToast('Torch not supported on this camera', 'error');
         }
       }
 
@@ -1124,14 +1127,29 @@
       }
 
       // Capture single stamped photo
-      function capturePhoto() {
+      async function capturePhoto() {
         if (!state.cameraReady) {
           showToast('Camera is not ready yet', 'error');
           return;
         }
         triggerScreenFlash(state.facingMode === 'user' && state.flashOn ? 240 : 120);
 
-        const dataUrl = liveCanvas.toDataURL('image/jpeg', 0.97);
+        let dataUrl = null;
+        // Prefer ImageCapture for full sensor quality when available
+        if (window.ImageCapture && state.videoTrack) {
+          try {
+            const ic = new ImageCapture(state.videoTrack);
+            const blob = await ic.takePhoto();
+            dataUrl = await new Promise((res) => {
+              const r = new FileReader();
+              r.onload = () => res(r.result);
+              r.readAsDataURL(blob);
+            });
+          } catch (e) {}
+        }
+        if (!dataUrl) {
+          dataUrl = liveCanvas.toDataURL('image/jpeg', 0.98);
+        }
         const item = {
           id: uid('photo'),
           type: 'photo',
@@ -1367,6 +1385,15 @@
           vid.src = item.url;
           vid.classList.remove('hidden');
           img.classList.add('hidden');
+          const durEl = document.getElementById('lightbox-duration');
+          vid.onloadedmetadata = () => {
+            if (vid.duration && isFinite(vid.duration)) {
+              const m = Math.floor(vid.duration / 60);
+              const s = Math.floor(vid.duration % 60).toString().padStart(2,'0');
+              durEl.textContent = m + ':' + s;
+              durEl.classList.remove('hidden');
+            }
+          };
         }
         modal.classList.remove('hidden');
         modal.classList.add('flex');
@@ -1517,6 +1544,7 @@
 
           const onMove = (e) => {
             if (!dragging) return;
+            if (e.cancelable) e.preventDefault();
             const pt = e.touches ? e.touches[0] : e;
             const dx = (pt.clientX - startX) / window.innerWidth;
             const dy = (pt.clientY - startY) / window.innerHeight;
@@ -1531,9 +1559,9 @@
           };
 
           box.addEventListener('mousedown', onDown);
-          box.addEventListener('touchstart', onDown, { passive: true });
+          box.addEventListener('touchstart', onDown, { passive: false });
           window.addEventListener('mousemove', onMove);
-          window.addEventListener('touchmove', onMove, { passive: true });
+          window.addEventListener('touchmove', onMove, { passive: false });
           window.addEventListener('mouseup', onUp);
           window.addEventListener('touchend', onUp);
 
@@ -1751,7 +1779,7 @@
       document.getElementById('btn-flip-camera').onclick = () => {
         const next = state.facingMode === 'environment' ? 'user' : 'environment';
         startCamera(next);
-        if (state.isRecording) showToast('Switched camera seamlessly');
+        if (state.isRecording) showToast('Camera switched');
       };
 
       // Flash / Torch
