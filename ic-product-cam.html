@@ -76,11 +76,13 @@
     /* Hidden raw video element */
     #raw-video {
       position: fixed;
-      width: 1px;
-      height: 1px;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100dvh;
       opacity: 0;
       pointer-events: none;
-      left: -9999px;
+      z-index: 0;
     }
 
     /* Aurora Glassmorphism UI */
