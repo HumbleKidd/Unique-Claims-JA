@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>IC Product Cam — Unique Claims JA</title>
+  <title>UC ProdCam — Unique Claims JA</title>
   <link rel="icon" type="image/jpeg" href="/ic-product-cam-icon.jpg">
   <link rel="apple-touch-icon" href="/ic-product-cam-icon.jpg">
-  <meta name="apple-mobile-web-app-title" content="IC Product Cam">
-  <meta name="application-name" content="IC Product Cam">
+  <meta name="apple-mobile-web-app-title" content="UC ProdCam">
+  <meta name="application-name" content="UC ProdCam">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -313,12 +313,12 @@
       <div class="w-16 h-16 rounded-2xl accent-grad mx-auto flex items-center justify-center text-white text-2xl shadow-lg mb-4">
         <i class="fa-solid fa-camera"></i>
       </div>
-      <h2 class="font-display text-xl font-bold text-slate-900 mb-2">Enable Camera for IC Product Cam</h2>
+      <h2 class="font-display text-xl font-bold text-slate-900 mb-2">Enable Camera for UC ProdCam</h2>
       <p class="text-sm text-slate-600 mb-5 leading-relaxed">
-        IC Product Cam needs camera access to stamp product watermarks live. Tap the button below to allow.
+        UC ProdCam needs camera access to stamp product watermarks live. Tap the button below to allow.
       </p>
       <button id="btn-retry-camera" class="w-full py-3.5 rounded-2xl accent-grad text-white font-semibold shadow-lg active:scale-95 transition">
-        <i class="fa-solid fa-video mr-2"></i> Start IC Product Cam
+        <i class="fa-solid fa-video mr-2"></i> Start UC ProdCam
       </button>
       <p class="text-xs text-slate-500 mt-3">By Unique Claims JA</p>
     </div>
@@ -331,7 +331,7 @@
       <div class="glass-pill rounded-full px-3 py-1.5 flex items-center gap-2 pointer-events-auto shadow-md">
         <span class="w-2.5 h-2.5 rounded-full accent-grad shrink-0"></span>
         <div class="flex flex-col leading-tight">
-          <span class="font-display font-bold text-[11px] tracking-tight text-slate-900">IC Product Cam</span>
+          <span class="font-display font-bold text-[11px] tracking-tight text-slate-900">UC ProdCam</span>
           <span id="live-clock" class="text-[10px] font-semibold text-slate-600">2:52 PM</span>
         </div>
       </div>
@@ -867,7 +867,7 @@
           permissionBanner.classList.add('flex');
           const msg = lastErr ? (lastErr.name + ': ' + (lastErr.message || 'failed')) : 'Camera access needed';
           showToast(msg.slice(0, 80), 'error');
-          console.error('IC Product Cam start failed', lastErr);
+          console.error('UC ProdCam start failed', lastErr);
           return;
         }
 
@@ -1161,7 +1161,7 @@
           type: 'photo',
           url: dataUrl,
           createdAt: formatTimestamp(new Date()),
-          filename: `IC Product Cam_${Date.now()}.jpg`
+          filename: `UC ProdCam_${Date.now()}.jpg`
         };
         addGalleryItem(item);
         showToast('Photo stamped & saved');
@@ -1222,7 +1222,7 @@
             url,
             blob,
             createdAt: formatTimestamp(new Date()),
-            filename: `IC Product Cam_${Date.now()}.${ext}`
+            filename: `UC ProdCam_${Date.now()}.${ext}`
           });
           showToast('Video stamped & saved');
         };
@@ -1436,7 +1436,7 @@
             blob = await res.blob();
           }
           const file = new File([blob], item.filename, { type: blob.type });
-          await navigator.share({ files: [file], title: 'IC Product Cam' });
+          await navigator.share({ files: [file], title: 'UC ProdCam' });
         } catch (err) {
           // User cancelled share
         }
@@ -2208,7 +2208,7 @@
       <div class="flex items-center gap-2">
         <div class="w-10 h-10 rounded-xl accent-grad flex items-center justify-center text-white"><i class="fa-solid fa-sparkles"></i></div>
         <div>
-          <h4 class="font-display font-bold text-slate-900">IC Product Cam Updated</h4>
+          <h4 class="font-display font-bold text-slate-900">UC ProdCam Updated</h4>
           <p class="text-[11px] text-slate-500">Version 1.3 • What’s new</p>
         </div>
       </div>
