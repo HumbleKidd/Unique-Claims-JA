@@ -9,48 +9,59 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build TWA with Bubblewrap Docker
+      - name: Create manifest and keystore
+        run: |
+          keytool -genkeypair -keystore android.keystore -alias android -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass android -keypass android -dname "CN=IC Product Cam, O=Unique Claims JA, C=JM" -noprompt
+          cat > twa-manifest.json << 'MANIFEST'
+          {
+            "packageId": "com.uniqueclaims.icproductcam",
+            "host": "uniqueclaimsja.store",
+            "name": "IC Product Cam",
+            "launcherName": "IC Product Cam",
+            "display": "standalone",
+            "themeColor": "#2563eb",
+            "navigationColor": "#0f172a",
+            "backgroundColor": "#e2e8f0",
+            "enableNotifications": false,
+            "startUrl": "/ic-product-cam.html",
+            "iconUrl": "https://uniqueclaimsja.store/ic-product-cam-icon.jpg",
+            "maskableIconUrl": "https://uniqueclaimsja.store/ic-product-cam-icon.jpg",
+            "signingKey": {"path": "./android.keystore", "alias": "android"},
+            "appVersionName": "1.4",
+            "appVersionCode": 14,
+            "shortcuts": [],
+            "generatorApp": "bubblewrap-cli"
+          }
+          MANIFEST
+
+      - name: Init project with Bubblewrap Docker
         run: |
           docker run --rm -v ${{ github.workspace }}:/app -w /app \
             ghcr.io/googlechromelabs/bubblewrap:latest \
-            bash -c '
-              keytool -genkeypair -keystore android.keystore -alias android -keyalg RSA -keysize 2048 -validity 10000 \
-                -storepass android -keypass android -dname "CN=IC Product Cam, O=Unique Claims JA, C=JM" -noprompt
-              cat > twa-manifest.json << "MANIFEST"
-              {
-                "packageId": "com.uniqueclaims.icproductcam",
-                "host": "uniqueclaimsja.store",
-                "name": "IC Product Cam",
-                "launcherName": "IC Product Cam",
-                "display": "standalone",
-                "themeColor": "#2563eb",
-                "navigationColor": "#0f172a",
-                "backgroundColor": "#e2e8f0",
-                "enableNotifications": false,
-                "startUrl": "/ic-product-cam.html",
-                "iconUrl": "https://uniqueclaimsja.store/ic-product-cam-icon.jpg",
-                "maskableIconUrl": "https://uniqueclaimsja.store/ic-product-cam-icon.jpg",
-                "signingKey": {"path": "./android.keystore", "alias": "android"},
-                "appVersionName": "1.4",
-                "appVersionCode": 14,
-                "shortcuts": [],
-                "generatorApp": "bubblewrap-cli"
-              }
-              MANIFEST
-              bubblewrap init --manifest twa-manifest.json --directory twa-app --skipPwaValidation <<< "y"
-              cd twa-app
-              ./gradlew assembleRelease || ./gradlew assembleDebug
-              find . -name "*.apk" -exec cp {} /app/IC-Product-Cam.apk \;
-            '
+            init --manifest twa-manifest.json --directory twa-app --skipPwaValidation <<< "y" || true
 
-      - name: Upload APK
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: IC-Product-Cam-APK
-          path: IC-Product-Cam.apk
+      - name: Build APK
+        run: |
+          docker run --rm -v ${{ github.workspace }}:/app -w /app/twa-app \
+            ghcr.io/googlechromelabs/bubblewrap:latest \
+            build || true
+          find . -name "*.apk" -exec ls -lh {} \;
 
-      - name: Publish Release
+      - name: Collect APK
+        id: apk
+        run: |
+          APK=$(find . -name "*.apk" | head -1)
+          if [ -n "$APK" ]; then
+            cp "$APK" IC-Product-Cam.apk
+            echo "apk=IC-Product-Cam.apk" >> $GITHUB_OUTPUT
+            ls -lh IC-Product-Cam.apk
+          else
+            echo "No APK found"
+            exit 1
+          fi
+
+      - name: Upload and Release
         if: success()
         uses: softprops/action-gh-release@v2
         with:
@@ -59,9 +70,9 @@ jobs:
           body: |
             Installable APK for IC Product Cam.
             
-            Live version: https://uniqueclaimsja.store/ic-product-cam.html
+            Live: https://uniqueclaimsja.store/ic-product-cam.html
             
-            Download and install on your Android phone.
+            Download the APK and install on your Android phone.
           files: IC-Product-Cam.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
