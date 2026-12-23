@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Reviews — Unique Claims JA</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'], sans: ['Inter', 'sans-serif'] },
+          colors: { ucBlue: '#0EA5E9', ucCyan: '#06B6D4', ucAmber: '#F59E0B', ucMint: '#10B981', ucInk: '#0F172A' },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f4f9ff; color: #0f172a; }
+    h1,h2,h3,.font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .aurora-bg { position: fixed; inset: 0; z-index: -1; background:
+      radial-gradient(circle at 12% 18%, rgba(14,165,233,0.18) 0%, transparent 42%),
+      radial-gradient(circle at 88% 12%, rgba(245,158,11,0.16) 0%, transparent 38%),
+      radial-gradient(circle at 70% 85%, rgba(16,185,129,0.16) 0%, transparent 42%),
+      linear-gradient(135deg, #f8fbff 0%, #eff7ff 50%, #f4fdf9 100%); }
+    .glass-card { background: rgba(255,255,255,0.78); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 12px 32px -12px rgba(14,165,233,0.14); }
+    .spring-hover { transition: transform 0.24s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.24s; }
+    .spring-hover:hover { transform: translateY(-2px); }
+    .pane-scroll::-webkit-scrollbar { width: 6px; }
+    .pane-scroll::-webkit-scrollbar-thumb { background: rgba(14,165,233,0.3); border-radius: 999px; }
+    @keyframes popIn { from { opacity:0; transform:scale(0.96) translateY(6px); } to { opacity:1; transform:scale(1) translateY(0); } }
+    .animate-pop-in { animation: popIn 0.28s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="aurora-bg"></div>
+
+  <header class="sticky top-0 z-30 glass-card border-b border-white/60">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="logo.png" alt="Unique Claims JA" class="h-10 w-auto rounded-lg" />
+        <div class="leading-tight">
+          <div class="font-display font-extrabold text-slate-900">Unique Claims JA</div>
+          <div class="text-xs font-semibold text-slate-500">Customer Reviews</div>
+        </div>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="https://wa.me/18765813521" target="_blank" class="px-3 py-1.5 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 hover:opacity-95">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+        <a href="control-hub.html" class="px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">Control Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <div class="glass-card rounded-2xl p-4 sm:p-5">
+      <h1 class="text-2xl font-extrabold text-slate-900">Verified Customer Reviews</h1>
+      <p class="text-sm text-slate-600 mt-1">Real buyers only. Enter the phone number you contacted us on — it stays private and is never shown publicly.</p>
+    </div>
+
+    <div id="productSections" class="space-y-6"></div>
+  </main>
+
+  <div id="reviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="glass-card bg-white/95 rounded-3xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 sm:p-6 relative animate-pop-in">
+      <button id="closeModal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      <div class="pr-10">
+        <div class="text-xs font-bold text-sky-700 bg-sky-100 inline-flex px-2.5 py-1 rounded-full mb-2" id="modalProductLabel"></div>
+        <h3 class="text-xl font-extrabold">Leave a Verified Review</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Two quick steps. Your phone number is never shown to anyone.</p>
+      </div>
+
+      <div class="flex gap-2 mt-4 mb-5 text-xs font-extrabold">
+        <div id="step1Badge" class="flex-1 text-center py-1.5 rounded-full bg-sky-600 text-white">1. Verify</div>
+        <div id="step2Badge" class="flex-1 text-center py-1.5 rounded-full bg-slate-100 text-slate-500">2. Write</div>
+      </div>
+
+      <div id="step1">
+        <label class="block text-xs font-bold mb-1">Public Display Name</label>
+        <input id="revUsername" type="text" maxlength="32" placeholder="e.g. Devon M." class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm mb-3" />
+        <label class="block text-xs font-bold mb-1">Buyer Phone Number (Private)</label>
+        <input id="revPhone" type="text" placeholder="e.g. (876) 555-0192" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
+        <p class="text-[11px] text-slate-500 mt-1">Must match a number we have on file. Never displayed publicly.</p>
+        <div id="verifyError" class="hidden mt-3 rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-800"></div>
+        <button id="verifyBtn" class="mt-4 w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 text-white font-extrabold">Verify & Continue</button>
+      </div>
+
+      <div id="step2" class="hidden space-y-4">
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs font-bold text-emerald-800 flex items-center gap-2">
+          <i class="fa-solid fa-check-circle"></i> Verified as <span id="verifiedName"></span>
+        </div>
+        <div>
+          <span class="block text-xs font-bold mb-2">Rating</span>
+          <div id="starPicker" class="flex gap-2"></div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Your Review</label>
+          <textarea id="revMessage" rows="3" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" placeholder="What did you love about the product or pickup?"></textarea>
+        </div>
+        <button id="submitBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-white font-extrabold">Publish Review</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue, push, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDSyjYqOBbX1R5W937C2YdKSBhUDlHaTLE",
+      authDomain: "unique-claims-store.firebaseapp.com",
+      databaseURL: "https://unique-claims-store-default-rtdb.firebaseio.com",
+      projectId: "unique-claims-store",
+      storageBucket: "unique-claims-store.firebasestorage.app",
+      messagingSenderId: "495786790691",
+      appId: "1:495786790691:web:eae60ba24d8834e25ec696"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const PRODUCTS = [
+      { id: 'android-projector', name: 'Fully Loaded Android Smart Projector', short: 'Android Projector' },
+      { id: 'snake-5ft', name: '5ft Snake Drain Cleaner', short: '5ft Snake' },
+      { id: 'snake-9ft', name: '9ft Snake Drain Cleaner', short: '9ft Snake' },
+      { id: 'gamepad', name: 'Bluetooth Gamepad Controller', short: 'Gamepad' },
+      { id: 'car-seat-cover', name: 'Car Seat Face Cover', short: 'Seat Cover' },
+      { id: 'tire-pressure', name: 'Digital Tire Pressure Tester', short: 'Tire Tester' },
+      { id: 'magnetic-pen', name: 'Magnetic Pickup Pen Tool', short: 'Magnetic Pen' },
+      { id: 'basin-wrench', name: 'Plumber Basin Wrench', short: 'Basin Wrench' },
+      { id: 'hd-camera', name: 'Quick Install HD Home Camera', short: 'HD Camera' },
+      { id: 'tap-die', name: 'Tap Die Set', short: 'Tap Die Set' },
+      { id: 'drill-adapter', name: 'Tight Spot Drill Adapter', short: 'Drill Adapter' },
+      { id: 'ratchet-driver', name: 'Tight Spot Flat Ratchet Driver', short: 'Ratchet Driver' },
+    ];
+
+    let reviews = [];
+    let allowed = [];
+
+    function normalize(s) { return String(s||'').replace(/\D/g,''); }
+    function showToast(msg, ok=true) {
+      const t = document.getElementById('toast');
+      t.innerHTML = `<div class="px-4 py-2.5 rounded-2xl text-xs font-bold text-white ${ok?'bg-emerald-600':'bg-rose-600'} animate-pop-in">${msg}</div>`;
+      setTimeout(() => t.innerHTML='', 2800);
+    }
+    function stars(n) { return Array.from({length:5}, (_,i)=>`<i class="fa-solid fa-star text-xs ${i<n?'text-amber-400':'text-slate-200'}"></i>`).join(''); }
+
+    onValue(ref(db, 'reviews'), snap => {
+      reviews = [];
+      snap.forEach(c => reviews.push({ id: c.key, ...c.val() }));
+      reviews.sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+      render();
+    });
+    onValue(ref(db, 'allowedNumbers'), snap => {
+      allowed = [];
+      snap.forEach(c => allowed.push({ id: c.key, ...c.val() }));
+    });
+
+    function render() {
+      const root = document.getElementById('productSections');
+      root.innerHTML = PRODUCTS.map(p => {
+        const revs = reviews.filter(r => r.productId === p.id && r.status === 'approved');
+        const avg = revs.length ? (revs.reduce((a,r)=>a+(r.rating||0),0)/revs.length).toFixed(1) : null;
+        const list = revs.map(r => `
+          <article class="glass-card rounded-2xl p-4 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-sm">${r.username || 'Customer'}</div>
+                <div class="text-[11px] text-slate-500">${r.createdAt ? new Date(r.createdAt).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}) : ''}</div>
+              </div>
+              <div class="flex items-center gap-0.5">${stars(r.rating || 5)}</div>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">${r.comment || ''}</p>
+          </article>`).join('');
+
+        return `
+          <section class="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-extrabold">${p.name}</h2>
+                <div class="text-sm text-slate-500">${avg ? `★ ${avg} · ${revs.length} review${revs.length!==1?'s':''}` : 'No reviews yet'}</div>
+              </div>
+              <button data-product="${p.id}" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 text-white text-sm font-extrabold leave-review">Leave a Review</button>
+            </div>
+            ${revs.length === 0
+              ? `<div class="text-center py-8 text-slate-500 text-sm">Be the first to leave a verified review for this product.</div>`
+              : `<div class="space-y-3">${list}</div>`}
+          </section>`;
+      }).join('');
+
+      root.querySelectorAll('.leave-review').forEach(btn => {
+        btn.onclick = () => openModal(btn.dataset.product);
+      });
+    }
+
+    let currentProduct = null;
+    let draftRating = 5;
+    let verified = null;
+
+    function openModal(pid) {
+      currentProduct = PRODUCTS.find(p => p.id === pid);
+      document.getElementById('modalProductLabel').textContent = currentProduct.short;
+      document.getElementById('revUsername').value = '';
+      document.getElementById('revPhone').value = '';
+      document.getElementById('revMessage').value = '';
+      document.getElementById('verifyError').classList.add('hidden');
+      document.getElementById('step1').classList.remove('hidden');
+      document.getElementById('step2').classList.add('hidden');
+      document.getElementById('step1Badge').className = 'flex-1 text-center py-1.5 rounded-full bg-sky-600 text-white';
+      document.getElementById('step2Badge').className = 'flex-1 text-center py-1.5 rounded-full bg-slate-100 text-slate-500';
+      renderStars();
+      document.getElementById('reviewModal').classList.remove('hidden');
+      document.getElementById('reviewModal').classList.add('flex');
+    }
+
+    function renderStars() {
+      document.getElementById('starPicker').innerHTML = [1,2,3,4,5].map(n =>
+        `<button data-star="${n}" class="w-10 h-10 rounded-xl border text-lg ${n<=draftRating?'bg-amber-50 border-amber-300 text-amber-400':'bg-slate-50 border-slate-200 text-slate-300'}"><i class="fa-solid fa-star"></i></button>`
+      ).join('');
+      document.querySelectorAll('[data-star]').forEach(b => b.onclick = () => { draftRating = +b.dataset.star; renderStars(); });
+    }
+
+    document.getElementById('verifyBtn').onclick = () => {
+      const name = document.getElementById('revUsername').value.trim();
+      const phone = document.getElementById('revPhone').value.trim();
+      const err = document.getElementById('verifyError');
+      if (!name) { err.textContent = 'Please enter a display name.'; err.classList.remove('hidden'); return; }
+      if (!phone) { err.textContent = 'Please enter the phone number you contacted us on.'; err.classList.remove('hidden'); return; }
+      const match = allowed.find(n => n.active !== false && normalize(n.phone) === normalize(phone));
+      if (!match) { err.textContent = 'This number is not in our verified buyers list yet. Message us on WhatsApp to get added.'; err.classList.remove('hidden'); return; }
+      verified = { name, phone: match.phone };
+      document.getElementById('verifiedName').textContent = name;
+      document.getElementById('step1').classList.add('hidden');
+      document.getElementById('step2').classList.remove('hidden');
+      document.getElementById('step1Badge').className = 'flex-1 text-center py-1.5 rounded-full bg-emerald-500 text-white';
+      document.getElementById('step2Badge').className = 'flex-1 text-center py-1.5 rounded-full bg-sky-600 text-white';
+    };
+
+    document.getElementById('submitBtn').onclick = async () => {
+      const comment = document.getElementById('revMessage').value.trim();
+      if (!comment) { showToast('Please write a short review.', false); return; }
+      const newRef = push(ref(db, 'reviews'));
+      await set(newRef, {
+        productId: currentProduct.id,
+        username: verified.name,
+        buyerPhonePrivate: verified.phone,
+        rating: draftRating,
+        comment,
+        createdAt: Date.now(),
+        status: 'approved'
+      });
+      document.getElementById('reviewModal').classList.add('hidden');
+      document.getElementById('reviewModal').classList.remove('flex');
+      showToast('Review published! Thank you.');
+    };
+
+    document.getElementById('closeModal').onclick = () => {
+      document.getElementById('reviewModal').classList.add('hidden');
+      document.getElementById('reviewModal').classList.remove('flex');
+    };
+  </script>
+</body>
+</html>
