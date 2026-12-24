@@ -1,1 +1,425 @@
-PLACEHOLDER - will replace with full content
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unique Claims JA — Control Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            ucBlue: '#0EA5E9',
+            ucCyan: '#06B6D4',
+            ucAmber: '#F59E0B',
+            ucMint: '#10B981',
+            ucInk: '#0F172A',
+          },
+          boxShadow: {
+            glass: '0 10px 35px -10px rgba(14, 165, 233, 0.16), 0 4px 12px -4px rgba(15, 23, 42, 0.06)',
+            glassLg: '0 22px 55px -18px rgba(14, 165, 233, 0.24), 0 8px 20px -8px rgba(15, 23, 42, 0.08)',
+            pill: '0 4px 14px -2px rgba(14, 165, 233, 0.22)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root { color-scheme: light; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      font-family: 'Inter', sans-serif; color: #0f172a;
+      background-color: #f4f9ff; overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .aurora-bg {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(14, 165, 233, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 86% 14%, rgba(245, 158, 11, 0.20) 0%, transparent 40%),
+        radial-gradient(circle at 72% 84%, rgba(16, 185, 129, 0.20) 0%, transparent 45%),
+        radial-gradient(circle at 22% 82%, rgba(6, 182, 212, 0.20) 0%, transparent 42%),
+        linear-gradient(135deg, #f8fbff 0%, #eff7ff 48%, #f4fdf9 100%);
+    }
+    .aurora-blob { position: absolute; border-radius: 9999px; filter: blur(72px); opacity: 0.45; pointer-events: none; animation: auroraFloat 18s ease-in-out infinite alternate; }
+    .aurora-blob-1 { width: 460px; height: 460px; background: rgba(56, 189, 248, 0.42); top: -120px; left: -90px; }
+    .aurora-blob-2 { width: 400px; height: 400px; background: rgba(251, 191, 36, 0.32); top: 10%; right: -110px; animation-delay: -6s; }
+    .aurora-blob-3 { width: 440px; height: 440px; background: rgba(52, 211, 153, 0.32); bottom: -130px; left: 34%; animation-delay: -11s; }
+    @keyframes auroraFloat { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(28px, -22px) scale(1.06); } 100% { transform: translate(-20px, 18px) scale(0.96); } }
+    .glass-admin { background: rgba(255, 255, 255, 0.84); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(226, 232, 240, 0.95); }
+    .pane-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .pane-scroll::-webkit-scrollbar-track { background: transparent; }
+    .pane-scroll::-webkit-scrollbar-thumb { background: rgba(14, 165, 233, 0.28); border-radius: 999px; }
+    .pane-scroll::-webkit-scrollbar-thumb:hover { background: rgba(14, 165, 233, 0.48); }
+    @keyframes popIn { 0% { opacity: 0; transform: scale(0.95) translateY(8px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    .animate-pop-in { animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-slate-900">
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob aurora-blob-1"></div>
+    <div class="aurora-blob aurora-blob-2"></div>
+    <div class="aurora-blob aurora-blob-3"></div>
+  </div>
+
+  <div class="w-full min-h-screen px-2.5 sm:px-4 py-2.5 sm:py-3.5">
+    <section class="w-full pane-scroll glass-admin rounded-3xl p-4 sm:p-5 lg:p-6 shadow-glass flex flex-col gap-5">
+      <header class="rounded-2xl bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 text-white p-4 sm:p-5 shadow-glassLg relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-cyan-400/20 blur-2xl pointer-events-none"></div>
+        <div class="flex items-start justify-between gap-3 relative z-10">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-lock mr-1"></i>Private Owner Side
+              </span>
+              <span class="text-xs text-sky-200 font-medium">Demo Sync Active</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-2 tracking-tight">Reviewers Control Hub</h2>
+            <p class="text-xs text-slate-300 mt-0.5">Manage allowed buyer phone numbers, match strictness, and review moderation.</p>
+          </div>
+          <button id="resetDemoBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-rose-500/80 border border-white/15 text-xs font-bold text-white transition flex items-center gap-1.5 shrink-0" title="Reset all demo data">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span class="hidden sm:inline">Reset Demo</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 relative z-10">
+          <div class="rounded-xl bg-white/10 border border-white/10 p-2.5 text-center">
+            <div id="statAllowed" class="text-lg font-extrabold text-white">0</div>
+            <div class="text-[11px] text-sky-200 font-medium">Allowed Numbers</div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/10 p-2.5 text-center">
+            <div id="statPending" class="text-lg font-extrabold text-amber-300">0</div>
+            <div class="text-[11px] text-sky-200 font-medium">Pending Reviews</div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/10 p-2.5 text-center">
+            <div id="statPublished" class="text-lg font-extrabold text-emerald-300">0</div>
+            <div class="text-[11px] text-sky-200 font-medium">Published</div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/10 p-2.5 text-center">
+            <div id="statPhotos" class="text-lg font-extrabold text-cyan-300">0</div>
+            <div class="text-[11px] text-sky-200 font-medium">Total Photos</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="rounded-2xl bg-sky-50/80 border border-sky-200/80 p-3.5 sm:p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-sliders text-sky-600"></i>
+              <span>Phone Match Mode</span>
+            </div>
+            <p id="matchModeDesc" class="text-xs text-slate-600 mt-0.5">Flexible digits match: ignores spaces, dashes, and parentheses.</p>
+          </div>
+          <button id="toggleMatchMode" type="button" class="px-3.5 py-2 rounded-full text-xs font-extrabold transition shadow-sm bg-sky-600 text-white shrink-0">Flexible Match</button>
+        </div>
+        <div class="h-px bg-sky-200/60"></div>
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles text-emerald-600"></i>
+              <span>Review Publishing Mode</span>
+            </div>
+            <p id="autoApproveDesc" class="text-xs text-slate-600 mt-0.5">Auto-Approve ON: verified reviews go live instantly on the storefront.</p>
+          </div>
+          <button id="toggleAutoApprove" type="button" class="px-3.5 py-2 rounded-full text-xs font-extrabold transition shadow-sm bg-emerald-600 text-white shrink-0">Auto-Approve ON</button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-slate-200/90 p-4 shadow-sm space-y-3">
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-user-plus text-emerald-500"></i>
+          <span>Add Verified Buyer Number</span>
+        </h3>
+        <form id="addNumberForm" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="adminPhoneInput" class="block text-xs font-bold text-slate-700 mb-1">Phone Number</label>
+              <input id="adminPhoneInput" type="text" required placeholder="e.g. (876) 555-0192 or +1 305..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400" />
+            </div>
+            <div>
+              <label for="adminNoteInput" class="block text-xs font-bold text-slate-700 mb-1">Internal Note (Optional)</label>
+              <input id="adminNoteInput" type="text" placeholder="e.g. Mandeville Pickup" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 text-white text-sm font-extrabold shadow-pill hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-database"></i>
+            <span>Add to Database</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-slate-200/90 p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-address-book text-sky-500"></i>
+            <span>Allowed Phone Database</span>
+          </h3>
+          <div class="relative w-full sm:w-44">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="adminSearchPhone" type="text" placeholder="Search number..." class="w-full rounded-full border border-slate-200 bg-slate-50 pl-8 pr-3 py-1.5 text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400" />
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-500">Demo tip: Click <strong>Copy</strong> on any active number below, then use it on the Storefront to test verification.</p>
+        <div id="allowedNumbersList" class="space-y-2 max-h-60 overflow-y-auto pane-scroll pr-1"></div>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-slate-200/90 p-4 shadow-sm space-y-3 pb-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-amber-500"></i>
+            <span>Reviews Moderation</span>
+          </h3>
+          <div class="inline-flex rounded-full bg-slate-100 p-1">
+            <button id="adminTabAll" type="button" class="px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-900 shadow-sm transition">All Reviews</button>
+            <button id="adminTabLive" type="button" class="px-3 py-1 rounded-full text-xs font-bold text-slate-600 transition">Live Only</button>
+            <button id="adminTabPending" type="button" class="px-3 py-1 rounded-full text-xs font-bold text-slate-600 transition">Pending</button>
+          </div>
+        </div>
+        <div id="adminReviewsList" class="space-y-2.5 max-h-80 overflow-y-auto pane-scroll pr-1"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md" role="dialog" aria-modal="true">
+    <button id="closeLightboxBtn" type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-lg transition" aria-label="Close image preview">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img id="lightboxImg" src="" alt="Customer review photo" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl object-contain animate-pop-in" />
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 pointer-events-none px-4 w-full max-w-sm"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const STORAGE_KEY = 'uniqueClaimsJA_reviewsStudio_v1';
+      const PRODUCTS = [
+        { id: 'hy300-bundle', name: 'Magcubic HY300 Pro+ Smart Android Projector Bundle', shortName: 'Magcubic HY300 Pro+', subtitle: '1080p, up to 130" display, upgraded Rii mini wireless keyboard remote', note: 'No 4K • No travel case • No automatic updates', icon: 'fa-solid fa-video', color: 'from-sky-500 to-cyan-500', chipBg: 'bg-sky-50 text-sky-700 border-sky-200', badges: ['Mandeville Pickup', 'Knutsford Express'] },
+        { id: 'o2-socket', name: '22mm O2 Sensor Impact Socket', shortName: '22mm O2 Socket', subtitle: 'Heavy-duty slotted removal tool for oxygen sensors', note: 'Built for stubborn exhaust threads', icon: 'fa-solid fa-wrench', color: 'from-amber-500 to-orange-500', chipBg: 'bg-amber-50 text-amber-800 border-amber-200', badges: ['Knutsford Express', 'In Stock'] },
+        { id: 'basin-wrench', name: '8-in-1 / 14-in-1 Basin Sink Wrench', shortName: 'Basin Sink Wrench', subtitle: 'Multi-purpose plumbing installer for tight under-sink spaces', note: 'Must-have for home & pro repairs', icon: 'fa-solid fa-faucet-drip', color: 'from-emerald-500 to-teal-500', chipBg: 'bg-emerald-50 text-emerald-700 border-emerald-200', badges: ['Mandeville Pickup', 'Fast Dispatch'] },
+        { id: 'circuit-tester', name: '12V/24V DC Digital Vehicle Circuit Tester', shortName: 'DC Circuit Tester', subtitle: 'Clear LCD voltage readout for quick auto diagnostics', note: 'Essential for mechanics & DIY', icon: 'fa-solid fa-bolt', color: 'from-indigo-500 to-sky-500', chipBg: 'bg-indigo-50 text-indigo-700 border-indigo-200', badges: ['Knutsford Express', 'Mandeville Pickup'] },
+        { id: 'siphon-pump', name: 'Manual Siphon Hand Pump', shortName: 'Siphon Hand Pump', subtitle: 'Easy liquid transfer for fuel, water, and emergency use', note: 'Compact, lightweight & reliable', icon: 'fa-solid fa-droplet', color: 'from-cyan-500 to-emerald-500', chipBg: 'bg-cyan-50 text-cyan-700 border-cyan-200', badges: ['Mandeville Pickup', 'In Stock'] },
+      ];
+      function createSamplePhotoDataUri(title, subtitle, accentHex) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f0f9ff"/><stop offset="55%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="${accentHex}" stop-opacity="0.28"/></linearGradient></defs><rect width="600" height="400" rx="28" fill="url(#g)"/><circle cx="510" cy="80" r="90" fill="${accentHex}" fill-opacity="0.16"/><circle cx="95" cy="330" r="110" fill="#10b981" fill-opacity="0.14"/><rect x="42" y="42" width="160" height="34" rx="17" fill="#ffffff" fill-opacity="0.9"/><text x="122" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0369a1">VERIFIED PHOTO</text><text x="300" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="800" fill="#0f172a">${title}</text><text x="300" y="236" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#475569">${subtitle}</text><text x="300" y="340" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0ea5e9">Unique Claims JA • Demo Snapshot</text></svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+      }
+      function getDefaultState() {
+        const now = Date.now();
+        return {
+          strictMatch: false,
+          autoApprove: true,
+          allowedNumbers: [
+            { id: 'num-1', phone: '(876) 555-0192', note: 'Demo Buyer • Mandeville Pickup', active: true, addedAt: now - 1000 * 60 * 60 * 48 },
+            { id: 'num-2', phone: '658-555-0144', note: 'Demo Buyer • Knutsford Express Kingston', active: true, addedAt: now - 1000 * 60 * 60 * 24 },
+            { id: 'num-3', phone: '+1 305-555-0188', note: 'Demo Buyer • Foreign Number (US Gift Order)', active: true, addedAt: now - 1000 * 60 * 60 * 10 },
+          ],
+          reviews: [
+            { id: 'rev-1', productId: 'hy300-bundle', username: 'Devon M.', buyerPhonePrivate: '(876) 555-0192', rating: 5, comment: 'Picked this up in Mandeville and set it up the same night! The 1080p picture on my bedroom wall is super bright and the upgraded Rii mini keyboard makes typing on Android way easier than a normal remote.', photos: [createSamplePhotoDataUri('Movie Night Setup', 'HY300 Pro+ + Rii Mini Keyboard', '#0ea5e9')], nextBuyIds: ['circuit-tester', 'siphon-pump'], createdAt: now - 1000 * 60 * 60 * 14, status: 'approved', helpfulCount: 6, helpfulByMe: false, wantThisByMe: {} },
+            { id: 'rev-2', productId: 'o2-socket', username: 'Andre AutoFix', buyerPhonePrivate: '658-555-0144', rating: 5, comment: 'Came through Knutsford Express right on time. Solid weight on the 22mm O2 socket — cracked loose a stubborn sensor without rounding the edges. Definitely ordering again.', photos: [], nextBuyIds: ['basin-wrench', 'circuit-tester'], createdAt: now - 1000 * 60 * 60 * 5, status: 'approved', helpfulCount: 4, helpfulByMe: false, wantThisByMe: {} },
+            { id: 'rev-3', productId: 'basin-wrench', username: 'Tashana R.', buyerPhonePrivate: '+1 305-555-0188', rating: 4, comment: 'Ordered for my parents house from abroad and communication on WhatsApp was effortless. Reached behind the sink easily and saved us calling a plumber!', photos: [createSamplePhotoDataUri('Under-Sink Win', '8-in-1 / 14-in-1 Basin Wrench', '#10b981')], nextBuyIds: ['hy300-bundle'], createdAt: now - 1000 * 60 * 90, status: 'pending', helpfulCount: 2, helpfulByMe: false, wantThisByMe: {} },
+          ],
+        };
+      }
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed.allowedNumbers || !parsed.reviews) return getDefaultState();
+          return parsed;
+        } catch (err) { return getDefaultState(); }
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) { showToast('Browser storage is full (try smaller images).', 'error'); }
+      }
+      let state = loadState();
+      let adminReviewFilter = 'all';
+      function formatTimestamp(ms) {
+        const d = new Date(ms);
+        const datePart = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const timePart = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+        return `${datePart} • ${timePart}`;
+      }
+      function normalizeDigits(str) { return String(str || '').replace(/\D/g, ''); }
+      function getProductById(id) { return PRODUCTS.find((p) => p.id === id) || PRODUCTS[0]; }
+      function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, '&#39;');
+      }
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        const colors = type === 'success' ? 'bg-emerald-600 text-white' : type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white';
+        const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-sparkles';
+        el.className = `${colors} rounded-2xl px-4 py-2.5 shadow-xl text-xs font-bold flex items-center gap-2 pointer-events-auto animate-pop-in`;
+        el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${escapeHtml(message)}</span>`;
+        container.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; el.style.transition = 'all 0.25s ease'; setTimeout(() => el.remove(), 260); }, 2800);
+      }
+      function copyToClipboard(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast(`Copied: ${text}`, 'success'); } catch (err) { showToast('Could not copy text.', 'error'); }
+        document.body.removeChild(ta);
+      }
+      function renderAdminStatsAndToggles() {
+        const allowedCount = state.allowedNumbers.length;
+        const pendingCount = state.reviews.filter((r) => r.status === 'pending').length;
+        const publishedCount = state.reviews.filter((r) => r.status === 'approved').length;
+        const totalPhotos = state.reviews.reduce((sum, r) => sum + (r.photos ? r.photos.length : 0), 0);
+        document.getElementById('statAllowed').textContent = allowedCount;
+        document.getElementById('statPending').textContent = pendingCount;
+        document.getElementById('statPublished').textContent = publishedCount;
+        document.getElementById('statPhotos').textContent = totalPhotos;
+        const matchBtn = document.getElementById('toggleMatchMode');
+        const matchDesc = document.getElementById('matchModeDesc');
+        if (state.strictMatch) {
+          matchBtn.textContent = 'Exact Format';
+          matchBtn.className = 'px-3.5 py-2 rounded-full text-xs font-extrabold transition shadow-sm bg-amber-500 text-white shrink-0';
+          matchDesc.textContent = 'Exact format match: customer must type the exact characters you saved.';
+        } else {
+          matchBtn.textContent = 'Flexible Match';
+          matchBtn.className = 'px-3.5 py-2 rounded-full text-xs font-extrabold transition shadow-sm bg-sky-600 text-white shrink-0';
+          matchDesc.textContent = 'Flexible digits match: ignores spaces, dashes, and parentheses.';
+        }
+        const autoBtn = document.getElementById('toggleAutoApprove');
+        const autoDesc = document.getElementById('autoApproveDesc');
+        if (state.autoApprove) {
+          autoBtn.textContent = 'Auto-Approve ON';
+          autoBtn.className = 'px-3.5 py-2 rounded-full text-xs font-extrabold transition shadow-sm bg-emerald-600 text-white shrink-0';
+          autoDesc.textContent = 'Auto-Approve ON: verified reviews go live instantly on the storefront.';
+        } else {
+          autoBtn.textContent = 'Manual Queue';
+          autoBtn.className = 'px-3.5 py-2 rounded-full text-xs font-extrabold transition shadow-sm bg-slate-800 text-white shrink-0';
+          autoDesc.textContent = 'Manual Queue: new verified reviews wait in Pending until you approve them.';
+        }
+      }
+      function renderAllowedNumbers() {
+        const listEl = document.getElementById('allowedNumbersList');
+        const query = document.getElementById('adminSearchPhone').value.trim().toLowerCase();
+        const filtered = state.allowedNumbers.filter((item) => {
+          if (!query) return true;
+          return item.phone.toLowerCase().includes(query) || (item.note || '').toLowerCase().includes(query) || normalizeDigits(item.phone).includes(normalizeDigits(query));
+        });
+        if (filtered.length === 0) { listEl.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">No numbers found.</div>`; return; }
+        listEl.innerHTML = filtered.map((item) => `<div class="rounded-xl border ${item.active ? 'border-slate-200 bg-slate-50/70' : 'border-slate-200 bg-slate-100/80 opacity-70'} p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${escapeHtml(item.phone)}</span>
+              <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${item.active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}">${item.active ? 'Active' : 'Paused'}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 truncate">${escapeHtml(item.note || 'Verified buyer')}</div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-copy-phone="${escapeHtml(item.phone)}" class="px-2 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 text-[11px] font-bold transition" title="Copy phone number">Copy</button>
+            <button type="button" data-toggle-phone="${item.id}" class="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-amber-50 text-slate-600 text-[11px] flex items-center justify-center transition" title="${item.active ? 'Pause number' : 'Activate number'}"><i class="fa-solid ${item.active ? 'fa-pause' : 'fa-play'}"></i></button>
+            <button type="button" data-delete-phone="${item.id}" class="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-500 text-[11px] flex items-center justify-center transition" title="Remove number"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>`).join('');
+        listEl.querySelectorAll('[data-copy-phone]').forEach((btn) => btn.addEventListener('click', () => copyToClipboard(btn.getAttribute('data-copy-phone'))));
+        listEl.querySelectorAll('[data-toggle-phone]').forEach((btn) => btn.addEventListener('click', () => { const target = state.allowedNumbers.find((n) => n.id === btn.getAttribute('data-toggle-phone')); if (!target) return; target.active = !target.active; saveState(); renderAll(); showToast(`${target.phone} is now ${target.active ? 'Active' : 'Paused'}.`); }));
+        listEl.querySelectorAll('[data-delete-phone]').forEach((btn) => btn.addEventListener('click', () => { const id = btn.getAttribute('data-delete-phone'); state.allowedNumbers = state.allowedNumbers.filter((n) => n.id !== id); saveState(); renderAll(); showToast('Number removed from database.'); }));
+      }
+      function renderAdminReviews() {
+        const listEl = document.getElementById('adminReviewsList');
+        let list = [...state.reviews].sort((a, b) => b.createdAt - a.createdAt);
+        if (adminReviewFilter === 'live') list = list.filter((r) => r.status === 'approved');
+        if (adminReviewFilter === 'pending') list = list.filter((r) => r.status === 'pending');
+        if (list.length === 0) { listEl.innerHTML = `<div class="text-xs text-slate-500 text-center py-5">No reviews in this view yet.</div>`; return; }
+        listEl.innerHTML = list.map((rev) => {
+          const prod = getProductById(rev.productId);
+          const isApproved = rev.status === 'approved';
+          const thumbs = rev.photos && rev.photos.length ? `<div class="flex gap-1.5 mt-1.5">${rev.photos.map((src) => `<button type="button" data-admin-lightbox="${encodeURIComponent(src)}" class="w-11 h-9 rounded-lg overflow-hidden border border-slate-200"><img src="${src}" class="w-full h-full object-cover" alt="Attached photo"/></button>`).join('')}</div>` : '';
+          return `<div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-extrabold text-slate-900">${escapeHtml(rev.username)}</span>
+                  <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${isApproved ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${isApproved ? 'Live' : 'Pending'}</span>
+                  <span class="text-[10px] font-bold text-amber-500">★ ${rev.rating}</span>
+                </div>
+                <div class="text-[11px] text-slate-600 font-semibold mt-0.5"><i class="fa-solid fa-phone text-[10px] text-slate-400 mr-1"></i>Private #: <span class="text-slate-900">${escapeHtml(rev.buyerPhonePrivate)}</span></div>
+                <div class="text-[10px] text-slate-400">${escapeHtml(prod.shortName)} • ${formatTimestamp(rev.createdAt)}</div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700 line-clamp-2">${escapeHtml(rev.comment)}</p>
+            ${thumbs}
+            <div class="flex items-center gap-1.5 pt-1">
+              <button type="button" data-toggle-status="${rev.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${isApproved ? 'bg-amber-100 text-amber-800 hover:bg-amber-200' : 'bg-emerald-600 text-white hover:bg-emerald-700'}">${isApproved ? 'Hide to Pending' : 'Approve Live'}</button>
+              <button type="button" data-delete-review="${rev.id}" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-[11px] font-bold transition">Delete</button>
+            </div>
+          </div>`;
+        }).join('');
+        listEl.querySelectorAll('[data-admin-lightbox]').forEach((btn) => btn.addEventListener('click', () => openLightbox(decodeURIComponent(btn.getAttribute('data-admin-lightbox')))));
+        listEl.querySelectorAll('[data-toggle-status]').forEach((btn) => btn.addEventListener('click', () => { const rev = state.reviews.find((r) => r.id === btn.getAttribute('data-toggle-status')); if (!rev) return; rev.status = rev.status === 'approved' ? 'pending' : 'approved'; saveState(); renderAll(); showToast(rev.status === 'approved' ? 'Review published live!' : 'Review moved to pending.', 'success'); }));
+        listEl.querySelectorAll('[data-delete-review]').forEach((btn) => btn.addEventListener('click', () => { const id = btn.getAttribute('data-delete-review'); state.reviews = state.reviews.filter((r) => r.id !== id); saveState(); renderAll(); showToast('Review deleted.'); }));
+      }
+      function renderAll() { renderAdminStatsAndToggles(); renderAllowedNumbers(); renderAdminReviews(); }
+      function openLightbox(src) { document.getElementById('lightboxImg').src = src; const lb = document.getElementById('lightboxModal'); lb.classList.remove('hidden'); lb.classList.add('flex'); }
+      function closeLightbox() { const lb = document.getElementById('lightboxModal'); lb.classList.add('hidden'); lb.classList.remove('flex'); }
+      document.getElementById('toggleMatchMode').addEventListener('click', () => { state.strictMatch = !state.strictMatch; saveState(); renderAdminStatsAndToggles(); showToast(state.strictMatch ? 'Exact format match enabled.' : 'Flexible digits match enabled.'); });
+      document.getElementById('toggleAutoApprove').addEventListener('click', () => { state.autoApprove = !state.autoApprove; saveState(); renderAdminStatsAndToggles(); showToast(state.autoApprove ? 'Auto-Approve turned ON.' : 'Manual Moderation Queue turned ON.'); });
+      document.getElementById('addNumberForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phone = document.getElementById('adminPhoneInput').value.trim();
+        const note = document.getElementById('adminNoteInput').value.trim();
+        if (!phone) return;
+        const exists = state.allowedNumbers.some((n) => normalizeDigits(n.phone) === normalizeDigits(phone) && n.phone.trim() === phone);
+        if (exists) { showToast('That exact number is already in your database.', 'error'); return; }
+        state.allowedNumbers.unshift({ id: 'num-' + Date.now(), phone, note: note || 'Added via Control Hub', active: true, addedAt: Date.now() });
+        document.getElementById('adminPhoneInput').value = '';
+        document.getElementById('adminNoteInput').value = '';
+        saveState(); renderAll(); showToast(`Added ${phone} to verified database!`, 'success');
+      });
+      document.getElementById('adminSearchPhone').addEventListener('input', renderAllowedNumbers);
+      const adminTabs = [{ id: 'adminTabAll', filter: 'all' }, { id: 'adminTabLive', filter: 'live' }, { id: 'adminTabPending', filter: 'pending' }];
+      adminTabs.forEach((tab) => {
+        document.getElementById(tab.id).addEventListener('click', () => {
+          adminReviewFilter = tab.filter;
+          adminTabs.forEach((t) => {
+            const btn = document.getElementById(t.id);
+            btn.className = t.filter === adminReviewFilter ? 'px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-900 shadow-sm transition' : 'px-3 py-1 rounded-full text-xs font-bold text-slate-600 transition';
+          });
+          renderAdminReviews();
+        });
+      });
+      let resetConfirmTimer = null;
+      const resetBtn = document.getElementById('resetDemoBtn');
+      resetBtn.addEventListener('click', () => {
+        if (resetBtn.dataset.confirming === 'true') {
+          state = getDefaultState(); saveState(); renderAll();
+          resetBtn.dataset.confirming = 'false';
+          resetBtn.innerHTML = '<i class="fa-solid fa-rotate-left"></i><span class="hidden sm:inline">Reset Demo</span>';
+          showToast('Demo data reset to fresh defaults!', 'success');
+        } else {
+          resetBtn.dataset.confirming = 'true';
+          resetBtn.innerHTML = '<i class="fa-solid fa-check"></i><span>Confirm?</span>';
+          clearTimeout(resetConfirmTimer);
+          resetConfirmTimer = setTimeout(() => { resetBtn.dataset.confirming = 'false'; resetBtn.innerHTML = '<i class="fa-solid fa-rotate-left"></i><span class="hidden sm:inline">Reset Demo</span>'; }, 3200);
+        }
+      });
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxModal').addEventListener('click', (e) => { if (e.target.id === 'lightboxModal') closeLightbox(); });
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
