@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unique Claims JA - Receipt Studio</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#FF3385">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -320,6 +322,25 @@
 
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         db = firebase.database();
+
+        // Register Service Worker for offline support
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/receipt-sw.js')
+                .then(() => console.log('Receipt Studio offline ready'))
+                .catch(err => console.warn('SW registration failed', err));
+        }
+
+        // Auto-sync when coming back online
+        window.addEventListener('online', () => {
+            showToast('Back online — syncing...');
+            if (typeof syncFromFirebase === 'function') syncFromFirebase();
+            if (typeof syncToFirebase === 'function') syncToFirebase();
+            if (typeof syncPresetsToFirebase === 'function') syncPresetsToFirebase();
+        });
+
+        window.addEventListener('offline', () => {
+            showToast('Offline mode — changes saved locally');
+        });
 
         function isUnlocked() {
             return localStorage.getItem('uc_unlocked') === 'true';
