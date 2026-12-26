@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unique Claims JA - Receipt Studio</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>😜</text></svg>">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#FF3385">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -521,22 +522,64 @@
             if (!currentState.items || currentState.items.length === 0) { showToast('No items to save'); return; }
             const asBundle = currentState.items.length > 1 && confirm('Save as a Bundle?\n\nOK = one selectable bundle that loads all items\nCancel = save each item separately');
 
-            // Build category picker
-            const cats = [...new Set(productCatalog.map(p => p.category || 'General'))].sort();
-            let catMsg = 'Choose or type a category:\n\nExisting categories:\n' + (cats.length ? cats.map((c,i) => (i+1)+'. '+c).join('\n') : '(none yet)');
-            catMsg += '\n\nType the number of an existing category, or type a new category name:';
-            let catInput = prompt(catMsg, cats[0] || 'General');
-            if (catInput === null) return;
-            catInput = catInput.trim();
-            if (!catInput) return;
+            showCategoryPicker(asBundle);
+        }
 
-            let cat = catInput;
-            // If they typed a number, map it to the category
-            if (/^\d+$/.test(catInput)) {
-                const idx = parseInt(catInput, 10) - 1;
-                if (idx >= 0 && idx < cats.length) cat = cats[idx];
+        function showCategoryPicker(asBundle) {
+            const cats = [...new Set(productCatalog.map(p => p.category || 'General'))].sort();
+            let modal = document.getElementById('category-picker-modal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'category-picker-modal';
+                modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:1700;display:flex;align-items:center;justify-content:center;padding:20px;';
+                modal.innerHTML = `
+                    <div style="background:white;border-radius:20px;padding:24px;max-width:420px;width:100%;max-height:80vh;overflow-y:auto;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                            <h3 style="margin:0;font-size:1.15rem;">Choose Category</h3>
+                            <button onclick="document.getElementById('category-picker-modal').style.display='none'" style="background:none;border:none;font-size:1.6rem;cursor:pointer;line-height:1;">&times;</button>
+                        </div>
+                        <div id="category-buttons" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;"></div>
+                        <div style="border-top:1px solid #E2E8F0;padding-top:14px;">
+                            <label style="font-size:0.78rem;font-weight:700;color:#475569;">Or create new category</label>
+                            <div style="display:flex;gap:8px;margin-top:6px;">
+                                <input id="new-cat-input" type="text" placeholder="Type new category name" style="flex:1;padding:10px 12px;border-radius:10px;border:1.5px solid #E2E8F0;">
+                                <button id="create-cat-btn" class="btn-header" style="background:#FF3385;color:white;">Create</button>
+                            </div>
+                        </div>
+                    </div>`;
+                document.body.appendChild(modal);
+            }
+            modal.style.display = 'flex';
+
+            const container = document.getElementById('category-buttons');
+            container.innerHTML = '';
+            if (cats.length === 0) {
+                container.innerHTML = '<p style="color:#64748B;font-size:0.85rem;margin:0;">No categories yet — create one below.</p>';
+            } else {
+                cats.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-header';
+                    btn.style.cssText = 'background:#F1F5F9;padding:10px 16px;border-radius:12px;font-weight:600;';
+                    btn.textContent = cat;
+                    btn.onclick = () => finishSaveWithCategory(cat, asBundle);
+                    container.appendChild(btn);
+                });
             }
 
+            document.getElementById('create-cat-btn').onclick = () => {
+                const name = document.getElementById('new-cat-input').value.trim();
+                if (!name) { showToast('Enter a category name'); return; }
+                finishSaveWithCategory(name, asBundle);
+            };
+            document.getElementById('new-cat-input').onkeydown = (e) => {
+                if (e.key === 'Enter') document.getElementById('create-cat-btn').click();
+            };
+            document.getElementById('new-cat-input').value = '';
+            document.getElementById('new-cat-input').focus();
+        }
+
+        function finishSaveWithCategory(cat, asBundle) {
+            document.getElementById('category-picker-modal').style.display = 'none';
             if (asBundle) {
                 const defaultName = currentState.items.length === 1 ? currentState.items[0].description : (currentState.items[0].description + ' Bundle');
                 const name = prompt('Bundle name:', defaultName);
@@ -568,9 +611,11 @@
                 showToast('Items saved!');
             }
             saveProductCatalog();
-            // Refresh catalog manager if open
-            if (document.getElementById('catalog-manager').style.display === 'flex') renderCatalogManager();
+            if (document.getElementById('catalog-manager') && document.getElementById('catalog-manager').style.display === 'flex') {
+                renderCatalogManager();
+            }
         }
+
 
         function loadPresets() {
             const saved = localStorage.getItem('UCJA_PRESETS');
