@@ -383,9 +383,7 @@
             }
         }
 
-        .screen-wobble {
-            animation: gentleWobble 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+        /* Global wobble disabled — only deck has spring physics */
 
         @keyframes gentleWobble {
             0% { transform: scale(1) rotate(0deg); }
@@ -413,15 +411,10 @@
     <!-- Non-blocking Layer for Tap Emojis & Surprises -->
     <div id="tap-fx-layer" class="tap-fx-layer" aria-hidden="true"></div>
 
-    <div id="app-shell" class="max-w-lg mx-auto px-4 pt-5 relative z-10 screen-wobble">
+    <div id="app-shell" class="max-w-lg mx-auto px-3.5 sm:px-4 pt-4 sm:pt-5 relative z-10">
 
-        <!-- 1. Top Header & Live Mandeville Status Pill -->
-        <header class="flex items-center justify-between gap-2 mb-5">
-            <div class="glass-pill rounded-full px-3.5 py-1.5 flex items-center gap-2 text-xs font-semibold text-slate-700 shadow-sm">
-                <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span id="status-text">Mandeville • Open • 2:29 PM</span>
-            </div>
-
+        <!-- 1. Top Header -->
+        <header class="flex items-center justify-end gap-2 mb-5">
             <div class="flex items-center gap-1.5">
                 <button onclick="downloadVCard()" class="tactile glass-pill rounded-full px-3 py-1.5 flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:bg-white shadow-sm" title="Save Contact">
                     <i class="fa-solid fa-address-card text-rose-500 text-xs"></i>
@@ -441,7 +434,7 @@
 
             <!-- Real Profile Photo with Animated Pastel Ring -->
             <div class="relative inline-block mb-3">
-                <div class="avatar-ring p-1 rounded-full shadow-lg">
+                <div class="avatar-ring p-1 rounded-full shadow-lg cursor-pointer" onclick="openImageViewer('https://github.com/HumbleKidd/Unique-Claims-JA/raw/main/mr%20humble%20profile%20pic.jpg')">
                     <img src="https://github.com/HumbleKidd/Unique-Claims-JA/raw/main/mr%20humble%20profile%20pic.jpg" alt="Kyle aka MR. Humble" onerror="this.src='https://placehold.co/200x200/e0f2fe/0f172a?text=MR.+Humble'" class="w-24 h-24 rounded-full object-cover bg-white shadow-inner">
                 </div>
                 <div class="absolute bottom-0.5 right-0.5 w-7 h-7 bg-sky-500 text-white rounded-full flex items-center justify-center border-2 border-white shadow-md" title="Verified">
@@ -459,11 +452,11 @@
 
             <!-- Prominent Online Business Badge -->
             <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
-                <div class="inline-flex items-center gap-1.5 bg-gradient-to-r from-sky-500 to-teal-500 text-white rounded-full px-3.5 py-1 text-[11px] font-bold shadow-sm">
-                    <i class="fa-solid fa-truck-fast text-[10px]"></i>
+                <div class="inline-flex items-center gap-1.5 bg-gradient-to-r from-sky-500 to-teal-500 text-white rounded-full px-3.5 py-1 text-xs sm:text-sm font-bold shadow-sm">
+                    <i class="fa-solid fa-truck-fast text-xs"></i>
                     <span>Online Business, Islandwide Delivery</span>
                 </div>
-                <div class="inline-flex items-center gap-1.5 bg-slate-900/5 border border-slate-200/70 rounded-full px-3 py-1 text-[11px] font-medium text-slate-600">
+                <div class="inline-flex items-center gap-1.5 bg-slate-900/5 border border-slate-200/70 rounded-full px-3 py-1 text-xs sm:text-sm font-medium text-slate-600">
                     <i class="fa-solid fa-location-dot text-rose-500"></i>
                     <span>Mandeville, Jamaica</span>
                 </div>
@@ -492,9 +485,9 @@
             <div class="flex items-center justify-between mb-1">
                 <div>
                     <h2 class="font-display font-bold text-slate-900 text-lg leading-tight">Visit my Socials and Website</h2>
-                    <p class="text-[11px] text-slate-500">Swipe the cards • Tap to open Facebook, TikTok, Website & more</p>
+                    <p class="text-xs sm:text-sm text-slate-500">Swipe the cards • Tap to open Facebook, TikTok, Website & more</p>
                 </div>
-                <span id="deck-counter" class="px-2.5 py-1 rounded-full bg-slate-900 text-white text-[10px] font-bold">2 / 3</span>
+                <span id="deck-counter" class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold whitespace-nowrap shrink-0">1 / 3</span>
             </div>
 
             <!-- Fanned Deck Stage -->
@@ -529,13 +522,13 @@
                     <div id="active-bar-icon" class="w-10 h-10 rounded-xl text-white flex items-center justify-center shrink-0 shadow-sm bg-slate-900"><i class="fa-brands fa-tiktok text-base"></i></div>
                     <div class="min-w-0">
                         <h3 id="active-bar-title" class="font-display font-bold text-slate-900 text-sm truncate">@uniqueclaimsjam on TikTok</h3>
-                        <p id="active-bar-desc" class="text-[11px] text-slate-500 truncate">Videos, product demos &amp; updates</p>
+                        <p id="active-bar-desc" class="text-xs sm:text-sm text-slate-500 truncate">Videos, product demos &amp; updates</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                     <a id="active-bar-link" href="https://www.tiktok.com/@uniqueclaimsjam" target="_blank" rel="noopener noreferrer" class="tactile px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold whitespace-nowrap hover:bg-sky-600 shadow-sm flex items-center gap-1.5">
                         <span>Open Link</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                     </a>
                 </div>
             </div>
@@ -545,18 +538,18 @@
         <section class="glass-card rounded-3xl p-5 mb-5">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="font-display font-bold text-slate-900 text-base">Top Highlights</h2>
-                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[10px] font-bold uppercase tracking-wide">Featured</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 text-xs font-bold uppercase tracking-wide">Featured</span>
             </div>
 
             <div class="space-y-3">
                 <!-- Flagship Projector Bundle Card with Real Product Thumbnail -->
                 <div class="bg-white/85 rounded-2xl p-3 border border-sky-200/80 shadow-sm flex items-center gap-3.5">
-                    <img src="https://github.com/HumbleKidd/Unique-Claims-JA/raw/main/825270996_1448891570488920_4295767942202000378_n.jpg" alt="Fully Loaded Android Smart Projector Bundle" onerror="this.src='https://placehold.co/180x180/e0f2fe/0f172a?text=Projector+Bundle'" class="w-20 h-20 rounded-xl object-cover shrink-0 border border-slate-100 shadow-sm">
+                    <img src="https://scontent.fmbj2-2.fna.fbcdn.net/v/t45.5328-4/676017149_1714328576584019_6528220413505151561_n.jpg?stp=dst-jpg_p720x720_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=247b10&_nc_eui2=AeHXkXtqz6UzuUXUzRFQhl8pEay3AAxvTQURrLcADG9NBe_QVYOmAUoFFrdSMzaxiViEQv4ZHhudsLOWwIHPuXLm&_nc_ohc=28W3h2KDQY0Q7kNvwGdRMaa&_nc_oc=AdpM5BFzIXdsjUf99QGS1fN4PadMZDuHbQqHoXH6wzHAO8KXmkKeeFC4hEP7rCqCkrg&_nc_zt=23&_nc_ht=scontent.fmbj2-2.fna&_nc_gid=KNM5Qf50ZJFDpqof0hqGpg&_nc_ss=7b3a8&oh=00_AQYR3FK4RzVHihul-EwbkO2PjEVwEVtwV_3WOewGAIW4kw&oe=6B368ADF" alt="Fully Loaded Android Smart Projector Bundle" onerror="this.src='https://placehold.co/180x180/e0f2fe/0f172a?text=Projector+Bundle'" class="w-20 h-20 rounded-xl object-cover shrink-0 border border-slate-100 shadow-sm">
                     <div class="min-w-0">
                         <h3 class="font-display font-bold text-slate-900 text-sm leading-snug">
                             Fully Loaded Android Smart Projector Bundle
                         </h3>
-                        <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
                             1080p display up to 130 inches with a mini wireless keyboard remote for big-screen entertainment anywhere.
                         </p>
                     </div>
@@ -565,45 +558,52 @@
                 <!-- Viral Video Highlight -->
                 <div class="bg-white/85 rounded-2xl p-3 border border-rose-200/80 shadow-sm">
                     <div class="flex items-center gap-2 mb-2">
-                        <i class="fa-brands fa-tiktok text-black text-lg"></i>
-                        <h3 class="font-display font-bold text-slate-900 text-sm">Watch My Viral Video</h3>
+                        <i class="fa-solid fa-clapperboard text-rose-500 text-lg"></i>
+                        <h3 class="font-display font-bold text-slate-900 text-base">Here's a preview</h3>
                     </div>
-                    <div class="relative rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 aspect-video flex items-center justify-center group">
-                        <div class="text-center text-white px-4">
-                            <i class="fa-solid fa-play-circle text-5xl mb-2 group-hover:scale-110 transition-transform"></i>
-                            <p class="text-sm font-semibold">Tap to watch the full video</p>
-                            <p class="text-[11px] opacity-80 mt-1">Opens the viewer with comments</p>
+                    <div id="custom-player" class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-black mx-auto cursor-pointer" style="max-width: 280px; aspect-ratio: 9/16;">
+                        <video 
+                            id="preview-video"
+                            playsinline 
+                            preload="metadata"
+                            controlsList="nodownload"
+                            disablePictureInPicture
+                            poster="https://scontent.fmbj2-2.fna.fbcdn.net/v/t45.5328-4/676017149_1714328576584019_6528220413505151561_n.jpg?stp=dst-jpg_p720x720_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=247b10&_nc_eui2=AeHXkXtqz6UzuUXUzRFQhl8pEay3AAxvTQURrLcADG9NBe_QVYOmAUoFFrdSMzaxiViEQv4ZHhudsLOWwIHPuXLm&_nc_ohc=28W3h2KDQY0Q7kNvwGdRMaa&_nc_oc=AdpM5BFzIXdsjUf99QGS1fN4PadMZDuHbQqHoXH6wzHAO8KXmkKeeFC4hEP7rCqCkrg&_nc_zt=23&_nc_ht=scontent.fmbj2-2.fna&_nc_gid=KNM5Qf50ZJFDpqof0hqGpg&_nc_ss=7b3a8&oh=00_AQYR3FK4RzVHihul-EwbkO2PjEVwEVtwV_3WOewGAIW4kw&oe=6B368ADF"
+                            class="w-full h-full object-cover">
+                            <source src="https://github.com/HumbleKidd/Unique-Claims-JA/raw/main/projector%20demo%20video.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div id="play-overlay" class="absolute inset-0 flex items-center justify-center bg-black/20 transition-opacity">
+                            <div class="bg-white/90 backdrop-blur-sm rounded-full p-5 shadow-xl">
+                                <i class="fa-solid fa-play text-slate-900 text-3xl ml-1"></i>
+                            </div>
                         </div>
-                        <a href="https://exporttok.com/tiktok/account/viewer/@uniqueclaimsjam/7646272212223134997" target="_blank" class="absolute inset-0"></a>
                     </div>
-                    <div class="mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 max-h-36 overflow-y-auto text-[11px] text-slate-600">
-                        <p class="font-semibold text-slate-800 mb-1">Comments</p>
-                        <p class="italic">Open the video above to see live comments from viewers.</p>
-                    </div>
+                    <p class="text-sm text-slate-500 mt-2 text-center">Tap to play</p>
                 </div>
 
                 <!-- Quick individual links -->
                 <div class="mt-3 space-y-3">
-                    <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Visit my pages</p>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wide">Visit my pages</p>
 
-                    <a href="https://www.tiktok.com/@uniqueclaimsjam" target="_blank" class="block p-3.5 rounded-2xl bg-white/80 border border-slate-200 hover:bg-slate-50 transition shadow-sm">
-                        <div class="font-display font-bold text-slate-900 text-sm">Watch Products in Action & Reviews</div>
-                        <div class="text-[11px] text-sky-600 font-semibold mt-1">Click here →</div>
+                    <a href="https://www.tiktok.com/@uniqueclaimsjam" target="_blank" class="block p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 hover:shadow-md transition shadow-sm">
+                        <div class="font-display font-bold text-slate-900 text-base">Watch Products in Action & Reviews</div>
+                        <div class="text-sm text-slate-700 font-semibold mt-1.5">Click here →</div>
                     </a>
 
-                    <a href="https://uniqueclaimsja.store" target="_blank" class="block p-3.5 rounded-2xl bg-white/80 border border-slate-200 hover:bg-amber-50 transition shadow-sm">
-                        <div class="font-display font-bold text-slate-900 text-sm">View My Product Catalog</div>
-                        <div class="text-[11px] text-amber-600 font-semibold mt-1">Visit now →</div>
+                    <a href="https://uniqueclaimsja.store" target="_blank" class="block p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200 hover:shadow-md transition shadow-sm">
+                        <div class="font-display font-bold text-slate-900 text-base">View My Product Catalog</div>
+                        <div class="text-sm text-amber-700 font-semibold mt-1.5">Visit now →</div>
                     </a>
 
-                    <a href="https://www.facebook.com/marketplace/profile/61551234567890" target="_blank" class="block p-3.5 rounded-2xl bg-white/80 border border-slate-200 hover:bg-blue-50 transition shadow-sm">
-                        <div class="font-display font-bold text-slate-900 text-sm">Check out my Facebook Marketplace</div>
-                        <div class="text-[11px] text-blue-600 font-semibold mt-1">Discover more... →</div>
+                    <a href="https://www.facebook.com/marketplace/profile/61551234567890" target="_blank" class="block p-4 rounded-2xl bg-gradient-to-br from-blue-50 to-sky-50 border border-blue-200 hover:shadow-md transition shadow-sm">
+                        <div class="font-display font-bold text-slate-900 text-base">Check out my Facebook Marketplace</div>
+                        <div class="text-sm text-blue-700 font-semibold mt-1.5">Discover more... →</div>
                     </a>
 
-                    <a href="https://wa.me/18765813521" target="_blank" class="block p-3.5 rounded-2xl bg-white/80 border border-slate-200 hover:bg-emerald-50 transition shadow-sm">
-                        <div class="font-display font-bold text-slate-900 text-sm">Let's chat more on WhatsApp</div>
-                        <div class="text-[11px] text-emerald-600 font-semibold mt-1">Start connecting... →</div>
+                    <a href="https://wa.me/18765813521" target="_blank" class="block p-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-green-50 border border-emerald-200 hover:shadow-md transition shadow-sm">
+                        <div class="font-display font-bold text-slate-900 text-base">Let's chat more on WhatsApp</div>
+                        <div class="text-sm text-emerald-700 font-semibold mt-1.5">Start connecting... →</div>
                     </a>
                 </div>
 
@@ -614,7 +614,7 @@
                             <i class="fa-solid fa-gem text-xs"></i>
                         </div>
                         <h4 class="font-display font-bold text-slate-900 text-xs leading-tight">Rare Products</h4>
-                        <p class="text-[10px] text-slate-600 leading-snug">Hard-to-find gems brought in specially.</p>
+                        <p class="text-xs text-slate-600 leading-snug">Hard-to-find gems brought in specially.</p>
                     </div>
 
                     <div class="bg-white/80 rounded-2xl p-3 border border-white flex flex-col items-start gap-1.5 shadow-sm">
@@ -622,7 +622,7 @@
                             <i class="fa-solid fa-fire text-xs"></i>
                         </div>
                         <h4 class="font-display font-bold text-slate-900 text-xs leading-tight">Must Have Products</h4>
-                        <p class="text-[10px] text-slate-600 leading-snug">Crowd favorites people ask for daily.</p>
+                        <p class="text-xs text-slate-600 leading-snug">Crowd favorites people ask for daily.</p>
                     </div>
 
                     <div class="bg-white/80 rounded-2xl p-3 border border-white flex flex-col items-start gap-1.5 shadow-sm">
@@ -630,7 +630,7 @@
                             <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
                         </div>
                         <h4 class="font-display font-bold text-slate-900 text-xs leading-tight">Everyday Upgrades</h4>
-                        <p class="text-[10px] text-slate-600 leading-snug">Practical picks that make life easier.</p>
+                        <p class="text-xs text-slate-600 leading-snug">Practical picks that make life easier.</p>
                     </div>
                 </div>
             </div>
@@ -678,7 +678,7 @@
         <section class="glass-card rounded-3xl p-5 mb-5">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="font-display font-bold text-slate-900 text-base">Streaming Sites &amp; Digital Hubs</h2>
-                <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">Links</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">Links</span>
             </div>
 
             <div class="space-y-3">
@@ -687,7 +687,7 @@
                         <img src="https://github.com/HumbleKidd/BWHS/raw/main/BWHS%20Logo.jpg" alt="BWHS Logo" onerror="this.src='https://placehold.co/96x96/ffe4e6/0f172a?text=BWHS'" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-slate-100 shadow-sm">
                         <div class="min-w-0">
                             <h3 class="font-display font-bold text-slate-900 text-sm truncate">BWHS - Binge Watch Humble Streams</h3>
-                            <p class="text-[11px] text-slate-600 leading-snug mt-0.5">
+                            <p class="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
                                 A feature-filled full entertainment movie streaming site built for nonstop watching.
                             </p>
                         </div>
@@ -700,7 +700,7 @@
                         <img src="https://github.com/HumbleKidd/BWHS/raw/main/BWHS%20Logo.jpg" alt="BWReels Logo" onerror="this.src='https://placehold.co/96x96/e0f2fe/0f172a?text=BWReels'" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-slate-100 shadow-sm">
                         <div class="min-w-0">
                             <h3 class="font-display font-bold text-slate-900 text-sm truncate">BWReels (bwreels.online)</h3>
-                            <p class="text-[11px] text-slate-600 leading-snug mt-0.5">
+                            <p class="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
                                 A TikTok-style scroll and watch movies website made specifically for mobile scrolling.
                             </p>
                         </div>
@@ -718,22 +718,22 @@
                 </div>
                 <div>
                     <h2 class="font-display font-bold text-slate-900 text-base">Let's chat or order something! 😏</h2>
-                    <p class="text-[11px] text-slate-500">Tap a quick chip or write your own message</p>
+                    <p class="text-xs sm:text-sm text-slate-500">Tap a quick chip or write your own message</p>
                 </div>
             </div>
 
             <!-- Quick-Tap Prompt Chips -->
             <div class="flex flex-wrap gap-1.5 mb-3">
-                <button type="button" onclick="applyPrompt('Hi Kyle! I want to ask about Payment &amp; Order Info.')" class="tactile px-2.5 py-1.5 rounded-xl bg-white/85 hover:bg-indigo-50 border border-slate-200 text-[11px] font-semibold text-slate-700">
+                <button type="button" onclick="applyPrompt('Hi Kyle! I want to ask about Payment &amp; Order Info.')" class="tactile px-2.5 py-1.5 rounded-xl bg-white/85 hover:bg-indigo-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700">
                     Payment &amp; Order Info
                 </button>
-                <button type="button" onclick="applyPrompt('Hi Kyle! I want to ask about the Fully Loaded Android Smart Projector Bundle.')" class="tactile px-2.5 py-1.5 rounded-xl bg-white/85 hover:bg-sky-50 border border-slate-200 text-[11px] font-semibold text-slate-700">
+                <button type="button" onclick="applyPrompt('Hi Kyle! I want to ask about the Fully Loaded Android Smart Projector Bundle.')" class="tactile px-2.5 py-1.5 rounded-xl bg-white/85 hover:bg-sky-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700">
                     Projector Bundle
                 </button>
-                <button type="button" onclick="applyPrompt('Value!! Review for Unique Claims JA: ')" class="tactile px-2.5 py-1.5 rounded-xl bg-white/85 hover:bg-emerald-50 border border-slate-200 text-[11px] font-semibold text-slate-700">
+                <button type="button" onclick="applyPrompt('Value!! Review for Unique Claims JA: ')" class="tactile px-2.5 py-1.5 rounded-xl bg-white/85 hover:bg-emerald-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700">
                     Reviews
                 </button>
-                <button type="button" onclick="applyPrompt('Hi Kyle! I have a delivery question about Mandeville pickup or Knutsford Express.')" class="tactile px-2.5 py-1.5 rounded-xl bg-white/85 hover:bg-amber-50 border border-slate-200 text-[11px] font-semibold text-slate-700">
+                <button type="button" onclick="applyPrompt('Hi Kyle! I have a delivery question about Mandeville pickup or Knutsford Express.')" class="tactile px-2.5 py-1.5 rounded-xl bg-white/85 hover:bg-amber-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700">
                     Delivery
                 </button>
             </div>
@@ -760,6 +760,11 @@
         </footer>
     </div>
 
+
+    <!-- Full Image Viewer -->
+    <div id="image-viewer" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4" onclick="closeImageViewer()">
+        <img id="viewer-img" src="" alt="Full view" class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl">
+    </div>
     <!-- 8. Share & QR Code Modal -->
     <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop bg-slate-900/40 backdrop-blur-sm opacity-0" onclick="closeQrModal()">
         <div class="modal-content bg-white/96 backdrop-blur-xl w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-white scale-95 opacity-0" onclick="event.stopPropagation()">
@@ -786,7 +791,7 @@
                 <p id="qr-caption" class="text-xs font-medium text-slate-600 mt-3">
                     Scan over Wi-Fi or data to open uniqueclaimsja.store
                 </p>
-                <span id="qr-badge" class="inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-700">
+                <span id="qr-badge" class="inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-700">
                     <i class="fa-solid fa-wifi"></i> Website Link QR
                 </span>
             </div>
@@ -1162,7 +1167,7 @@
                 }), 10);
                 const isOpen = hour24 >= 8 && hour24 < 20;
                 const dot = document.getElementById('status-dot');
-                const text = document.getElementById('status-text');
+                const text = null; // status removed
 
                 if (isOpen) {
                     dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
@@ -1172,7 +1177,7 @@
                     text.textContent = `Mandeville • After Hours • ${timeStr}`;
                 }
             } catch (e) {
-                document.getElementById('status-text').textContent = 'Mandeville, JA';
+                // status removed
             }
         }
 
@@ -1281,13 +1286,13 @@
                 tabWeb.className = 'py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm transition';
                 tabVcard.className = 'py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-900 transition';
                 caption.textContent = 'Scan over Wi-Fi or data to open uniqueclaimsja.store';
-                badge.className = 'inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-700';
+                badge.className = 'inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-700';
                 badge.innerHTML = '<i class="fa-solid fa-wifi"></i> Website Link QR';
             } else {
                 tabVcard.className = 'py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm transition';
                 tabWeb.className = 'py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-900 transition';
                 caption.textContent = 'Works with ZERO Wi-Fi or data! Saves Unique Claims JA to Contacts.';
-                badge.className = 'inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700';
+                badge.className = 'inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700';
                 badge.innerHTML = '<i class="fa-solid fa-plane-slash"></i> Offline Contact QR';
             }
             renderQrCode(mode);
