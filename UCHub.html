@@ -566,12 +566,13 @@
                             id="preview-video"
                             playsinline 
                             preload="auto"
+                            controls
                             controlsList="nodownload"
                             poster="https://scontent.fmbj2-2.fna.fbcdn.net/v/t45.5328-4/676017149_1714328576584019_6528220413505151561_n.jpg?stp=dst-jpg_p720x720_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=247b10&_nc_eui2=AeHXkXtqz6UzuUXUzRFQhl8pEay3AAxvTQURrLcADG9NBe_QVYOmAUoFFrdSMzaxiViEQv4ZHhudsLOWwIHPuXLm&_nc_ohc=28W3h2KDQY0Q7kNvwGdRMaa&_nc_oc=AdpM5BFzIXdsjUf99QGS1fN4PadMZDuHbQqHoXH6wzHAO8KXmkKeeFC4hEP7rCqCkrg&_nc_zt=23&_nc_ht=scontent.fmbj2-2.fna&_nc_gid=KNM5Qf50ZJFDpqof0hqGpg&_nc_ss=7b3a8&oh=00_AQYR3FK4RzVHihul-EwbkO2PjEVwEVtwV_3WOewGAIW4kw&oe=6B368ADF"
                             class="w-full h-full object-cover">
-                            <source src="https://github.com/HumbleKidd/Unique-Claims-JA/raw/main/projector%20demo%20video.mp4" type="video/mp4">
+                            <source src="https://raw.githubusercontent.com/HumbleKidd/Unique-Claims-JA/main/projector%20demo%20video.mp4" type="video/mp4">
                         </video>
-                        <div id="play-overlay" onclick="playPreview()" class="absolute inset-0 flex items-center justify-center bg-black/30 cursor-pointer">
+                        <div id="play-overlay" class="absolute inset-0 flex items-center justify-center bg-black/30 cursor-pointer" onclick="document.getElementById('preview-video').play(); this.style.display='none';">
                             <div class="bg-white rounded-full p-5 shadow-2xl">
                                 <i class="fa-solid fa-play text-slate-900 text-3xl ml-1"></i>
                             </div>
