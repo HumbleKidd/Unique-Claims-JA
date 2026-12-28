@@ -413,19 +413,7 @@
 
     <div id="app-shell" class="max-w-lg mx-auto px-3.5 sm:px-4 pt-4 sm:pt-5 relative z-10">
 
-        <!-- 1. Top Header -->
-        <header class="flex items-center justify-end gap-2 mb-5">
-            <div class="flex items-center gap-1.5">
-                <button onclick="downloadVCard()" class="tactile glass-pill rounded-full px-3 py-1.5 flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:bg-white shadow-sm" title="Save Contact">
-                    <i class="fa-solid fa-address-card text-rose-500 text-xs"></i>
-                    <span class="hidden sm:inline">Save</span>
-                </button>
-                <button onclick="openQrModal()" class="tactile glass-pill rounded-full px-3.5 py-1.5 flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:bg-white shadow-sm">
-                    <i class="fa-solid fa-qrcode text-sky-600 text-sm"></i>
-                    <span>Share &amp; QR</span>
-                </button>
-            </div>
-        </header>
+        <!-- Top header removed -->
 
         <!-- Profile Hero Card -->
         <section class="glass-card rounded-3xl p-6 text-center mb-5 relative overflow-hidden">
@@ -468,14 +456,10 @@
             </p>
 
             <!-- Quick Action Row -->
-            <div class="grid grid-cols-2 gap-2.5 mt-4">
-                <button onclick="downloadVCard()" class="tactile py-2.5 px-3 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-md shadow-slate-900/15 hover:bg-slate-800 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-user-plus text-xs"></i>
+            <div class="mt-4">
+                <button onclick="downloadVCard()" class="tactile w-full py-3 px-4 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-md shadow-slate-900/15 hover:bg-slate-800 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-user-plus"></i>
                     <span>Save Contact</span>
-                </button>
-                <button onclick="openQrModal()" class="tactile py-2.5 px-3 rounded-2xl bg-white/90 text-slate-900 border border-slate-200/90 text-xs font-bold shadow-sm hover:bg-white flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-qrcode text-sky-600 text-xs"></i>
-                    <span>Offline QR Code</span>
                 </button>
             </div>
         </section>
@@ -583,7 +567,7 @@
 
                 <!-- Quick individual links -->
                 <div class="mt-3 space-y-3">
-                    <p class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wide">Visit my pages</p>
+                    <p class="text-center text-sm font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-500 rounded-full px-4 py-2 mx-auto w-fit shadow-sm">Explore Unique Claims JA 😜</p>
 
                     <a href="https://www.tiktok.com/@uniqueclaimsjam" target="_blank" class="block p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 hover:shadow-md transition shadow-sm">
                         <div class="font-display font-bold text-slate-900 text-base">Watch Products in Action & Reviews</div>
